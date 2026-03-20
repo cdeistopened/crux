@@ -1,0 +1,162 @@
+{
+  "documentType": "generic",
+  "title": "Contractor Workforce Diversity Questionnaire",
+  "summary": "This document is a questionnaire from the City of Durham designed for contractors to assess and encourage diverse workforce hiring practices. It requests information on current workforce diversity, recruitment efforts, and provides resources to assist in creating and maintaining a diverse workforce. The City of Durham emphasizes its commitment to diversity within its own workforce and among its contractors.",
+  "keyFacts": [
+    "The City of Durham promotes a diverse workforce within its own organization and among its contractors.",
+    "The questionnaire encourages candidates (firms/corporations) to engage in diverse workforce hiring practices.",
+    "It asks about the inclusion of women and minorities in management and professional positions.",
+    "It inquires about various recruitment efforts, including local Durham focus, women/minority-focused groups, HBCUs, minority-focused career fairs, and Durham youth internship programs.",
+    "Contractors are asked to self-assess their workforce diversity and provide the total number of employees.",
+    "The questionnaire requires completing an Employee Breakdown Table for both the primary location and the consolidated company, detailing employee diversity by employment category, gender, and race/ethnicity.",
+    "A list of resources (organizations and websites) is provided to assist contractors in recruiting a more diverse workforce."
+  ],
+  "dates": [],
+  "amounts": [],
+  "entities": [
+    {
+      "name": "City of Durham",
+      "type": "Organization"
+    },
+    {
+      "name": "Durham",
+      "type": "Location"
+    },
+    {
+      "name": "American Women's Society of Certified Public Accountants",
+      "type": "Organization"
+    },
+    {
+      "name": "Accounting & Financial Women's Alliance",
+      "type": "Organization"
+    },
+    {
+      "name": "Society of Women Engineers",
+      "type": "Organization"
+    },
+    {
+      "name": "American Business Women's Assoc.",
+      "type": "Organization"
+    },
+    {
+      "name": "Association for Women in Science",
+      "type": "Organization"
+    },
+    {
+      "name": "Women in Engineering",
+      "type": "Organization"
+    },
+    {
+      "name": "Women in Technology",
+      "type": "Organization"
+    },
+    {
+      "name": "Women in I.T",
+      "type": "Organization"
+    },
+    {
+      "name": "URISA",
+      "type": "Organization"
+    },
+    {
+      "name": "Women in GIS",
+      "type": "Organization"
+    },
+    {
+      "name": "Supporting Women in Geography & GIS",
+      "type": "Organization"
+    },
+    {
+      "name": "Women's Transportation Seminar",
+      "type": "Organization"
+    },
+    {
+      "name": "Society of Asian Scientists and Engineers",
+      "type": "Organization"
+    },
+    {
+      "name": "National Organization of Minority Architects",
+      "type": "Organization"
+    },
+    {
+      "name": "North Carolina Society of Hispanic Professionals",
+      "type": "Organization"
+    },
+    {
+      "name": "Association of Asian American Architects & Engineers",
+      "type": "Organization"
+    },
+    {
+      "name": "Minority Professionals Network",
+      "type": "Organization"
+    },
+    {
+      "name": "National Association of Black Women in Construction",
+      "type": "Organization"
+    },
+    {
+      "name": "Carolinas Asian American Chamber of Commerce",
+      "type": "Organization"
+    },
+    {
+      "name": "Hispanic Arborist Assoc.",
+      "type": "Organization"
+    },
+    {
+      "name": "Electrical Workers Minority Caucus",
+      "type": "Organization"
+    },
+    {
+      "name": "Women in Manufacturing",
+      "type": "Organization"
+    },
+    {
+      "name": "Rainbow PUSH Automotive Project",
+      "type": "Organization"
+    },
+    {
+      "name": "Women in Automotive",
+      "type": "Organization"
+    },
+    {
+      "name": "Conf. of Minority Transportation Officials",
+      "type": "Organization"
+    },
+    {
+      "name": "Coalition of Labor Union Women",
+      "type": "Organization"
+    },
+    {
+      "name": "National Assoc. of Women in Construction",
+      "type": "Organization"
+    },
+    {
+      "name": "National Assoc. of Latino Firefighters",
+      "type": "Organization"
+    },
+    {
+      "name": "Int. Assoc. of Black Firefighters",
+      "type": "Organization"
+    },
+    {
+      "name": "Int. Assoc. of Women in Fire & Emergency Services",
+      "type": "Organization"
+    },
+    {
+      "name": "National Assoc. of Women Law Enforcement Officers",
+      "type": "Organization"
+    },
+    {
+      "name": "National Latino Law Enforcement Org.",
+      "type": "Organization"
+    },
+    {
+      "name": "National Coalition of Latino Officers",
+      "type": "Organization"
+    },
+    {
+      "name": "Asian American Law Enforcement Assoc.",
+      "type": "Organization"
+    }
+  ]
+}

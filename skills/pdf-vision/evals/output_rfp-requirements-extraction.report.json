@@ -1,0 +1,90 @@
+{
+  "pdf_info": {
+    "path": "/Users/charliedeist/Desktop/New Root Docs/Creative Intelligence Agency/skillathon/pdf-maestro/assets/test-docs/rfp-legal-ops.pdf",
+    "filename": "rfp-legal-ops.pdf",
+    "page_count": 25,
+    "file_size_mb": 0.5,
+    "metadata": {
+      "format": "PDF 1.6",
+      "title": "Request for Proposal: Legal Operations, Technology, and Artificial Intelligence Consultant",
+      "author": "The State Bar of California",
+      "subject": "",
+      "keywords": "RFP, Legal Operations, Technology, and Artificial Intelligence Consultant",
+      "creator": "Acrobat PDFMaker 24 for Word",
+      "producer": "Adobe PDF Library 24.2.159",
+      "creationDate": "D:20240729122904-07'00'",
+      "modDate": "D:20240729140212-07'00'",
+      "trapped": "",
+      "encryption": null
+    }
+  },
+  "analysis": {
+    "document_type": "legal",
+    "language": "english",
+    "is_scanned": true,
+    "scan_quality": "clean",
+    "has_two_columns": false,
+    "has_three_columns": false,
+    "has_tables": false,
+    "table_complexity": "none",
+    "has_footnotes": false,
+    "footnote_style": "none",
+    "has_flowcharts": false,
+    "has_images": true,
+    "has_headers_footers": true,
+    "running_header_text": "RFP Legal operations, technology, and artificial intelligence (AI) consultant",
+    "running_footer_text": null,
+    "has_page_numbers": true,
+    "page_number_position": "bottom-right",
+    "has_chapter_titles": false,
+    "has_handwriting": false,
+    "has_math_equations": false,
+    "estimated_words_per_page": 350,
+    "text_density": "normal",
+    "recommended_chunk_size": 15,
+    "difficulty": "standard",
+    "special_features": [
+      "list",
+      "bold text",
+      "section titles"
+    ],
+    "notes": "The document contains a header on each page with the RFP title. The page numbers are located at the bottom right."
+  },
+  "difficulty": "standard",
+  "model_usage": {
+    "gemini-3.1-flash-lite-preview": 25
+  },
+  "chunk_results": [
+    {
+      "chunk_num": 1,
+      "pages": "p1-15",
+      "chars": 43429,
+      "time": 23.787786960601807,
+      "model": "gemini-3.1-flash-lite-preview",
+      "confidence": {
+        "score": 1.0,
+        "issues": [],
+        "words": 6822,
+        "needs_review": false
+      }
+    },
+    {
+      "chunk_num": 2,
+      "pages": "p16-25",
+      "chars": 29913,
+      "time": 15.682137250900269,
+      "model": "gemini-3.1-flash-lite-preview",
+      "confidence": {
+        "score": 1.0,
+        "issues": [],
+        "words": 4522,
+        "needs_review": false
+      }
+    }
+  ],
+  "total_chars": 73342,
+  "total_time": 39.469924211502075,
+  "avg_confidence": 1.0,
+  "chunks_failed": 0,
+  "timestamp": "2026-03-07T14:14:31.523845"
+}

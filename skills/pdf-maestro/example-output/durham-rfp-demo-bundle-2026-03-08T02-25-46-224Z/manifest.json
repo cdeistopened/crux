@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2026-03-08T02:25:46.226Z",
+  "outputRoot": "C:\\Users\\woute\\Githubs\\hackaton\\skillathon\\source\\pdf-maestro\\example-output\\durham-rfp-demo-bundle-2026-03-08T02-25-46-224Z",
+  "readStrategy": "adaptive-ensemble",
+  "providers": {
+    "google": true,
+    "mistral": true
+  },
+  "documents": [
+    {
+      "fileName": "durham_EBOP_fillable_prof_services.pdf",
+      "sourcePath": "C:/Users/woute/Githubs/hackaton/skillathon/example-pdfs/durham-rfp/durham_EBOP_fillable_prof_services.pdf",
+      "folder": "C:\\Users\\woute\\Githubs\\hackaton\\skillathon\\source\\pdf-maestro\\example-output\\durham-rfp-demo-bundle-2026-03-08T02-25-46-224Z\\durham_EBOP_fillable_prof_services",
+      "read": {
+        "strategy": "fallback",
+        "reader": {
+          "readerId": "google-native-pdf",
+          "readerLabel": "Google native PDF reader",
+          "tier": 1,
+          "model": "google/gemini-2.5-flash",
+          "strategy": "fallback",
+          "sourceReaderIds": [
+            "google-native-pdf"
+          ]
+        },
+        "attempts": 1,
+        "totalDurationMs": 24657
+      },
+      "parse": {
+        "documentType": "form",
+        "overallConfidence": 0.941,
+        "requiresReview": false,
+        "totalDurationMs": 40009
+      },
+      "status": "ok"
+    },
+    {
+      "fileName": "durham_RFP_25-0011_chatbot.pdf",
+      "sourcePath": "C:/Users/woute/Githubs/hackaton/skillathon/example-pdfs/durham-rfp/durham_RFP_25-0011_chatbot.pdf",
+      "folder": "C:\\Users\\woute\\Githubs\\hackaton\\skillathon\\source\\pdf-maestro\\example-output\\durham-rfp-demo-bundle-2026-03-08T02-25-46-224Z\\durham_RFP_25-0011_chatbot",
+      "read": {
+        "strategy": "fallback",
+        "reader": {
+          "readerId": "google-native-pdf",
+          "readerLabel": "Google native PDF reader",
+          "tier": 1,
+          "model": "google/gemini-2.5-flash",
+          "strategy": "fallback",
+          "sourceReaderIds": [
+            "google-native-pdf"
+          ]
+        },
+        "attempts": 1,
+        "totalDurationMs": 64895
+      },
+      "parse": {
+        "documentType": "contract",
+        "overallConfidence": 0.836,
+        "requiresReview": true,
+        "totalDurationMs": 100285
+      },
+      "status": "ok"
+    },
+    {
+      "fileName": "durham_workforce_diversity_questionnaire.pdf",
+      "sourcePath": "C:/Users/woute/Githubs/hackaton/skillathon/example-pdfs/durham-rfp/durham_workforce_diversity_questionnaire.pdf",
+      "folder": "C:\\Users\\woute\\Githubs\\hackaton\\skillathon\\source\\pdf-maestro\\example-output\\durham-rfp-demo-bundle-2026-03-08T02-25-46-224Z\\durham_workforce_diversity_questionnaire",
+      "read": {
+        "strategy": "fallback",
+        "reader": {
+          "readerId": "google-native-pdf",
+          "readerLabel": "Google native PDF reader",
+          "tier": 1,
+          "model": "google/gemini-2.5-flash",
+          "strategy": "fallback",
+          "sourceReaderIds": [
+            "google-native-pdf"
+          ]
+        },
+        "attempts": 1,
+        "totalDurationMs": 18179
+      },
+      "parse": {
+        "documentType": "form",
+        "overallConfidence": 0.941,
+        "requiresReview": false,
+        "totalDurationMs": 27883
+      },
+      "status": "ok"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "feeds": [
+    {
+      "url": "https://simonwillison.net/atom/everything/",
+      "name": "Simon Willison",
+      "type": "rss",
+      "stream": "ai",
+      "addedDate": "2026-01-01"
+    },
+    {
+      "url": "https://www.latent.space/feed",
+      "name": "Latent Space",
+      "type": "rss",
+      "stream": "ai",
+      "addedDate": "2026-01-01"
+    },
+    {
+      "url": "https://buttondown.com/ainews/rss",
+      "name": "AI News",
+      "type": "rss",
+      "stream": "ai",
+      "addedDate": "2026-01-01"
+    },
+    {
+      "url": "https://blog.jim-nielsen.com/feed.xml",
+      "name": "Jim Nielsen",
+      "type": "rss",
+      "stream": "tech",
+      "addedDate": "2026-01-01"
+    },
+    {
+      "url": "https://danluu.com/atom.xml",
+      "name": "Dan Luu",
+      "type": "rss",
+      "stream": "tech",
+      "addedDate": "2026-01-01"
+    },
+    {
+      "url": "https://www.joelonsoftware.com/feed/",
+      "name": "Joel on Software",
+      "type": "rss",
+      "stream": "tech",
+      "addedDate": "2026-01-01"
+    },
+    {
+      "url": "https://jvns.ca/atom.xml",
+      "name": "Julia Evans",
+      "type": "rss",
+      "stream": "tech",
+      "addedDate": "2026-01-01"
+    },
+    {
+      "url": "https://stratechery.com/feed/",
+      "name": "Stratechery",
+      "type": "rss",
+      "stream": "tech",
+      "addedDate": "2026-01-01"
+    },
+    {
+      "url": "https://world.hey.com/dhh/feed.atom",
+      "name": "DHH",
+      "type": "rss",
+      "stream": "tech",
+      "addedDate": "2026-01-01"
+    },
+    {
+      "url": "https://www.lennysnewsletter.com/feed",
+      "name": "Lenny's Newsletter",
+      "type": "rss",
+      "stream": "business",
+      "addedDate": "2026-01-01"
+    },
+    {
+      "url": "https://seths.blog/feed/",
+      "name": "Seth Godin",
+      "type": "rss",
+      "stream": "business",
+      "addedDate": "2026-01-01"
+    },
+    {
+      "url": "https://www.theverge.com/rss/index.xml",
+      "name": "The Verge",
+      "type": "rss",
+      "stream": "news",
+      "addedDate": "2026-01-01"
+    },
+    {
+      "url": "https://feeds.arstechnica.com/arstechnica/technology-lab",
+      "name": "Ars Technica",
+      "type": "rss",
+      "stream": "news",
+      "addedDate": "2026-01-01"
+    },
+    {
+      "url": "https://rachelbythebay.com/w/atom.xml",
+      "name": "Rachel by the Bay",
+      "type": "rss",
+      "stream": "tech",
+      "addedDate": "2026-01-01"
+    },
+    {
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsBjURrPoezykLs9EqgamOA",
+      "name": "Fireship",
+      "type": "youtube",
+      "stream": "tech",
+      "addedDate": "2026-01-01"
+    },
+    {
+      "url": "https://tldr.tech/api/rss/tech",
+      "name": "TLDR Tech",
+      "type": "rss",
+      "stream": "news",
+      "addedDate": "2026-01-01"
+    },
+    {
+      "url": "https://tldr.tech/api/rss/ai",
+      "name": "TLDR AI",
+      "type": "rss",
+      "stream": "ai",
+      "addedDate": "2026-01-01"
+    },
+    {
+      "url": "https://www.swyx.io/rss.xml",
+      "name": "swyx",
+      "type": "rss",
+      "stream": "ai",
+      "addedDate": "2026-01-01"
+    },
+    {
+      "url": "https://www.interconnects.ai/feed",
+      "name": "Interconnects",
+      "type": "rss",
+      "stream": "ai",
+      "addedDate": "2026-01-01"
+    },
+    {
+      "url": "https://newsletter.pragmaticengineer.com/feed",
+      "name": "Pragmatic Engineer",
+      "type": "rss",
+      "stream": "tech",
+      "addedDate": "2026-01-01"
+    }
+  ],
+  "defaults": {
+    "checkEvery": "daily"
+  }
+}

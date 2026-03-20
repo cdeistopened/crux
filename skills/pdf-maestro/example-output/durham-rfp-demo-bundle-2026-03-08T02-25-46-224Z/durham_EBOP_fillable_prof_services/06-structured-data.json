@@ -1,0 +1,121 @@
+{
+  "documentType": "generic",
+  "title": "CITY OF DURHAM EQUAL BUSINESS OPPORTUNITY PROGRAM PROFESSIONAL SERVICES FORMS",
+  "summary": "This document outlines the City of Durham's Equal Business Opportunity Program (EBOP) and Small Local Business Enterprise (SLBE) program, detailing their purpose to ensure equal contracting opportunities for underutilized businesses (UBEs) and small local businesses. It describes the selection process for professional services, including UBE participation goals, selection committee criteria, and contract award procedures. The document also provides instructions for key forms related to UBE participation, changes, and documentation of good faith efforts.",
+  "keyFacts": [
+    "The City of Durham's Equal Business Opportunity Program (EBOP) is specified by City Ordinance (City of Durham Code of Ordinances, Chapter 18, Article III).",
+    "The EBOP aims to provide equal opportunities for city contracting for underutilized business enterprises (UBEs) owned by minorities and women.",
+    "The Small Local Business Enterprise (SLBE) program promotes City contracting opportunities for small local businesses to increase employment and enhance the tax base.",
+    "The SLBE program applies to construction contracts up to $500,000 and professional services contracts $100,000 or less.",
+    "An Underutilized Business Enterprise (UBE) must be certified by the N. C. Department of Administration HUB Office, N.C. Department of Transportation, or the U.S. Small Business Administration Section 8(a) Business Development Program.",
+    "UBE certification is required before the bid opening to count toward meeting UBE goals.",
+    "The Finance Director determines UBE participation goals for each contracting category.",
+    "A selection committee, potentially including the City Manager, Director of Finance, department head, City Engineer, and Purchasing Manager, screens projects.",
+    "Selection criteria for professional services include firm interest, current work, past experience, proposal, key personnel, proposed associate consultants/UBE subconsultants, capability, familiarity, fees, references, UBE participation, and documentation of good faith efforts.",
+    "The contracting department makes the final recommendation to the City Council for contract approval.",
+    "Each contract with an architect or engineer must include a provision to work with the Finance Department in creating and identifying separate work.",
+    "An evaluation of each contract is made after completion for future consideration.",
+    "Key forms include: Underutilized Business Participation Documentation, Intent to Perform as a Sub-consultant/Subcontractor, Request to Change UBE Participation (also referred to as Post Proposal Submission UBE Deviation), and Good Faith Efforts Documentation."
+  ],
+  "dates": [
+    "JUNE 2023"
+  ],
+  "amounts": [
+    {
+      "label": "SLBE program construction contracts up to",
+      "value": 500000,
+      "currency": "$"
+    },
+    {
+      "label": "SLBE program professional services contracts",
+      "value": 100000,
+      "currency": "$"
+    }
+  ],
+  "entities": [
+    {
+      "name": "City of Durham",
+      "type": "Organization"
+    },
+    {
+      "name": "Equal Business Opportunity Program",
+      "type": "Program"
+    },
+    {
+      "name": "EBOP",
+      "type": "Program"
+    },
+    {
+      "name": "City of Durham Code of Ordinances, Chapter 18, Article III",
+      "type": "Ordinance"
+    },
+    {
+      "name": "Small Local Business Enterprise program",
+      "type": "Program"
+    },
+    {
+      "name": "SLBE program",
+      "type": "Program"
+    },
+    {
+      "name": "Underutilized Business Enterprise",
+      "type": "Program"
+    },
+    {
+      "name": "UBE",
+      "type": "Program"
+    },
+    {
+      "name": "N. C. Department of Administration HUB Office",
+      "type": "Organization"
+    },
+    {
+      "name": "N.C. Department of Transportation",
+      "type": "Organization"
+    },
+    {
+      "name": "U.S. Small Business Administration Section 8(a) Business Development Program",
+      "type": "Organization"
+    },
+    {
+      "name": "Finance Director",
+      "type": "Role"
+    },
+    {
+      "name": "City Manager",
+      "type": "Role"
+    },
+    {
+      "name": "Director of Finance",
+      "type": "Role"
+    },
+    {
+      "name": "City Engineer",
+      "type": "Role"
+    },
+    {
+      "name": "Purchasing Manager",
+      "type": "Role"
+    },
+    {
+      "name": "City Attorney",
+      "type": "Role"
+    },
+    {
+      "name": "City Council",
+      "type": "Organization"
+    },
+    {
+      "name": "Finance Department",
+      "type": "Organization"
+    },
+    {
+      "name": "City Code 26-10(c)",
+      "type": "Ordinance"
+    },
+    {
+      "name": "UBC representatives",
+      "type": "Role"
+    }
+  ]
+}

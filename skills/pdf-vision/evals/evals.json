@@ -1,0 +1,200 @@
+{
+  "skill": "pdf-maestro",
+  "version": "0.1.0",
+  "created": "2026-03-07",
+  "description": "Evaluation suite for pdf-maestro OCR skill. Tests accuracy, structure preservation, and confidence scoring across document types.",
+
+  "test_documents": {
+    "irs-1040": {
+      "path": "/tmp/irs-1040-instructions.pdf",
+      "pages": 126,
+      "type": "government-form",
+      "difficulty": "standard",
+      "features": ["two-column", "tables", "flowcharts", "footnotes", "cross-references"],
+      "notes": "The canonical hard document. Two-column throughout, dense tax tables, decision flowcharts."
+    },
+    "rfi-ai-infrastructure": {
+      "path": "assets/test-docs/rfi-ai-infrastructure.pdf",
+      "pages": 42,
+      "type": "government-rfi",
+      "difficulty": "standard",
+      "features": ["two-column", "tables", "section-numbering", "site-lists"],
+      "notes": "Government RFI for AI infrastructure. Mix of prose and structured data."
+    },
+    "rfp-legal-ops": {
+      "path": "assets/test-docs/rfp-legal-ops.pdf",
+      "pages": 25,
+      "type": "legal-rfp",
+      "difficulty": "standard",
+      "features": ["single-column", "section-headers", "requirements-list", "evaluation-criteria"],
+      "notes": "Clean legal RFP. Single column, well-structured. Good baseline test."
+    },
+    "rfp-stargate": {
+      "path": "assets/test-docs/rfp-stargate.pdf",
+      "pages": 6,
+      "type": "rfp",
+      "difficulty": "standard",
+      "features": ["two-column", "bulleted-lists", "numbered-sections"],
+      "notes": "Short RFP. Good for quick validation."
+    },
+    "india-tender": {
+      "path": "assets/test-docs/india-tender-template.pdf",
+      "pages": 170,
+      "type": "government-tender",
+      "difficulty": "hard",
+      "features": ["scanned", "tables", "multi-column", "degraded"],
+      "notes": "170-page scanned India tender. The 'wow' demo — pypdf returns near-nothing, maestro returns structured markdown."
+    },
+    "gsa-disa-rfp": {
+      "path": "assets/test-docs/gsa-disa-rfp.pdf",
+      "pages": 66,
+      "type": "government-rfp",
+      "difficulty": "standard",
+      "features": ["single-column", "tables", "section-headers", "requirements-list"],
+      "notes": "GSA/DISA RFP. 66 pages, digital. Normal docs work too."
+    },
+    "nih-rfp": {
+      "path": "assets/test-docs/nih-rfp-template.pdf",
+      "pages": 504,
+      "type": "government-rfp",
+      "difficulty": "standard",
+      "features": ["single-column", "tables", "section-headers"],
+      "notes": "504-page NIH template. Chunking/assembly stress test."
+    }
+  },
+
+  "eval_tasks": [
+    {
+      "id": "table-preservation",
+      "document": "irs-1040",
+      "page": 69,
+      "description": "Tax table with 6 columns and 180+ rows must be preserved as markdown table",
+      "assertions": [
+        {"type": "contains", "value": "At least", "description": "Table headers present"},
+        {"type": "contains", "value": "| 3,000 |", "description": "First data row present"},
+        {"type": "contains", "value": "| 11,950 | 12,000 |", "description": "Last data row present"},
+        {"type": "contains", "value": "Married filing jointly", "description": "Column header not garbled"},
+        {"type": "not_contains", "value": "sepa-\nrately", "description": "No broken hyphenation in headers"},
+        {"type": "not_contains", "value": "Fileid:", "description": "No watermark metadata leaking"},
+        {"type": "min_length", "value": 5000, "description": "Sufficient content extracted"}
+      ],
+      "baseline_score": {
+        "pypdf": 0.4,
+        "pdfplumber": 0.0,
+        "notes": "pypdf gets data but garbles headers. pdfplumber returns empty."
+      }
+    },
+    {
+      "id": "flowchart-structure",
+      "document": "irs-1040",
+      "page": 10,
+      "description": "Chart B decision flowchart for dependents must preserve decision tree structure",
+      "assertions": [
+        {"type": "contains", "value": "Chart B", "description": "Chart title present"},
+        {"type": "contains", "value": "Single dependents", "description": "First branch present"},
+        {"type": "contains", "value": "Married dependents", "description": "Second branch present"},
+        {"type": "contains", "value": "$1,350", "description": "Dollar thresholds preserved"},
+        {"type": "contains", "value": "$15,750", "description": "Income threshold preserved"},
+        {"type": "structure", "value": "nested_list", "description": "Decision paths as nested lists"}
+      ],
+      "baseline_score": {
+        "pypdf": 0.5,
+        "pdfplumber": 0.0,
+        "notes": "pypdf gets text but loses structure. pdfplumber returns empty."
+      }
+    },
+    {
+      "id": "two-column-reading-order",
+      "document": "irs-1040",
+      "page": 20,
+      "description": "Two-column text must be read left column then right column, not across",
+      "assertions": [
+        {"type": "not_contains", "value": "od last year to figure the taxable part", "description": "No cross-column reading (the pdfplumber failure mode)"},
+        {"type": "min_length", "value": 3000, "description": "Both columns extracted"},
+        {"type": "coherent_paragraphs", "value": true, "description": "Sentences are complete, not fragments from cross-column merging"}
+      ],
+      "baseline_score": {
+        "pypdf": 0.6,
+        "pdfplumber": 0.1,
+        "notes": "pdfplumber reads across columns, producing garbled text."
+      }
+    },
+    {
+      "id": "rfp-requirements-extraction",
+      "document": "rfp-legal-ops",
+      "page": null,
+      "description": "Full RFP processed with section structure, requirements, and evaluation criteria preserved",
+      "assertions": [
+        {"type": "has_headers", "value": true, "description": "Section headers converted to ## markdown"},
+        {"type": "has_lists", "value": true, "description": "Requirements preserved as bullet/numbered lists"},
+        {"type": "has_frontmatter", "value": true, "description": "YAML frontmatter with metadata"},
+        {"type": "confidence_above", "value": 0.7, "description": "Average confidence above threshold"}
+      ]
+    },
+    {
+      "id": "government-rfi-tables",
+      "document": "rfi-ai-infrastructure",
+      "page": null,
+      "description": "Government RFI with site lists and tables extracted correctly",
+      "assertions": [
+        {"type": "has_tables", "value": true, "description": "Tables converted to markdown format"},
+        {"type": "has_frontmatter", "value": true, "description": "YAML frontmatter present"},
+        {"type": "confidence_above", "value": 0.7, "description": "Confidence above threshold"}
+      ]
+    },
+    {
+      "id": "scanned-tender-extraction",
+      "document": "india-tender",
+      "page": 5,
+      "description": "Scanned India tender page must produce structured markdown where pypdf returns nothing",
+      "assertions": [
+        {"type": "min_length", "value": 200, "description": "Meaningful content extracted from scanned page"},
+        {"type": "has_headers", "value": true, "description": "Section headers detected in scanned doc"},
+        {"type": "confidence_above", "value": 0.5, "description": "Reasonable confidence for scanned doc"}
+      ],
+      "baseline_score": {
+        "pypdf": 0.0,
+        "pdfplumber": 0.0,
+        "notes": "Both return empty or near-empty for scanned pages. This is the wow demo."
+      }
+    },
+    {
+      "id": "short-doc-efficiency",
+      "document": "rfp-stargate",
+      "page": null,
+      "description": "Short 6-page doc should process in single chunk with high confidence",
+      "assertions": [
+        {"type": "single_chunk", "value": true, "description": "Processed in one chunk (no unnecessary splitting)"},
+        {"type": "confidence_above", "value": 0.85, "description": "High confidence for clean short doc"},
+        {"type": "processing_time_under", "value": 30, "description": "Under 30 seconds for 6 pages"}
+      ]
+    }
+  ],
+
+  "trigger_queries": {
+    "should_trigger": [
+      "Convert this PDF to markdown",
+      "OCR this scanned document",
+      "I have a 200-page government tender PDF, extract the requirements",
+      "Can you read this tax form and pull out the data?",
+      "Process all the PDFs in this folder to text",
+      "This scan is really degraded, can you still read it?",
+      "Extract the tables from this annual report PDF",
+      "Turn this legal contract PDF into searchable text",
+      "I need the text from this handwritten form",
+      "Parse this RFP and identify the submission requirements"
+    ],
+    "should_not_trigger": [
+      "Write a summary of this text file",
+      "Create a PDF from this markdown",
+      "How do I print a PDF from Chrome?",
+      "What's the best PDF reader app?",
+      "Merge these two PDFs together",
+      "Compress this PDF to reduce file size",
+      "Add a password to this PDF",
+      "Convert this Word doc to PDF",
+      "What does PDF stand for?",
+      "Help me fill out this online form"
+    ]
+  }
+}

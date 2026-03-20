@@ -1,0 +1,230 @@
+{
+  "data": {
+    "documentType": "generic",
+    "title": "Contractor Workforce Diversity Questionnaire",
+    "summary": "This document is a questionnaire from the City of Durham designed for contractors to assess and encourage diverse workforce hiring practices. It requests information on current workforce diversity, recruitment efforts, and provides resources to assist in creating and maintaining a diverse workforce. The City of Durham emphasizes its commitment to diversity within its own workforce and among its contractors.",
+    "keyFacts": [
+      "The City of Durham promotes a diverse workforce within its own organization and among its contractors.",
+      "The questionnaire encourages candidates (firms/corporations) to engage in diverse workforce hiring practices.",
+      "It asks about the inclusion of women and minorities in management and professional positions.",
+      "It inquires about various recruitment efforts, including local Durham focus, women/minority-focused groups, HBCUs, minority-focused career fairs, and Durham youth internship programs.",
+      "Contractors are asked to self-assess their workforce diversity and provide the total number of employees.",
+      "The questionnaire requires completing an Employee Breakdown Table for both the primary location and the consolidated company, detailing employee diversity by employment category, gender, and race/ethnicity.",
+      "A list of resources (organizations and websites) is provided to assist contractors in recruiting a more diverse workforce."
+    ],
+    "dates": [],
+    "amounts": [],
+    "entities": [
+      {
+        "name": "City of Durham",
+        "type": "Organization"
+      },
+      {
+        "name": "Durham",
+        "type": "Location"
+      },
+      {
+        "name": "American Women's Society of Certified Public Accountants",
+        "type": "Organization"
+      },
+      {
+        "name": "Accounting & Financial Women's Alliance",
+        "type": "Organization"
+      },
+      {
+        "name": "Society of Women Engineers",
+        "type": "Organization"
+      },
+      {
+        "name": "American Business Women's Assoc.",
+        "type": "Organization"
+      },
+      {
+        "name": "Association for Women in Science",
+        "type": "Organization"
+      },
+      {
+        "name": "Women in Engineering",
+        "type": "Organization"
+      },
+      {
+        "name": "Women in Technology",
+        "type": "Organization"
+      },
+      {
+        "name": "Women in I.T",
+        "type": "Organization"
+      },
+      {
+        "name": "URISA",
+        "type": "Organization"
+      },
+      {
+        "name": "Women in GIS",
+        "type": "Organization"
+      },
+      {
+        "name": "Supporting Women in Geography & GIS",
+        "type": "Organization"
+      },
+      {
+        "name": "Women's Transportation Seminar",
+        "type": "Organization"
+      },
+      {
+        "name": "Society of Asian Scientists and Engineers",
+        "type": "Organization"
+      },
+      {
+        "name": "National Organization of Minority Architects",
+        "type": "Organization"
+      },
+      {
+        "name": "North Carolina Society of Hispanic Professionals",
+        "type": "Organization"
+      },
+      {
+        "name": "Association of Asian American Architects & Engineers",
+        "type": "Organization"
+      },
+      {
+        "name": "Minority Professionals Network",
+        "type": "Organization"
+      },
+      {
+        "name": "National Association of Black Women in Construction",
+        "type": "Organization"
+      },
+      {
+        "name": "Carolinas Asian American Chamber of Commerce",
+        "type": "Organization"
+      },
+      {
+        "name": "Hispanic Arborist Assoc.",
+        "type": "Organization"
+      },
+      {
+        "name": "Electrical Workers Minority Caucus",
+        "type": "Organization"
+      },
+      {
+        "name": "Women in Manufacturing",
+        "type": "Organization"
+      },
+      {
+        "name": "Rainbow PUSH Automotive Project",
+        "type": "Organization"
+      },
+      {
+        "name": "Women in Automotive",
+        "type": "Organization"
+      },
+      {
+        "name": "Conf. of Minority Transportation Officials",
+        "type": "Organization"
+      },
+      {
+        "name": "Coalition of Labor Union Women",
+        "type": "Organization"
+      },
+      {
+        "name": "National Assoc. of Women in Construction",
+        "type": "Organization"
+      },
+      {
+        "name": "National Assoc. of Latino Firefighters",
+        "type": "Organization"
+      },
+      {
+        "name": "Int. Assoc. of Black Firefighters",
+        "type": "Organization"
+      },
+      {
+        "name": "Int. Assoc. of Women in Fire & Emergency Services",
+        "type": "Organization"
+      },
+      {
+        "name": "National Assoc. of Women Law Enforcement Officers",
+        "type": "Organization"
+      },
+      {
+        "name": "National Latino Law Enforcement Org.",
+        "type": "Organization"
+      },
+      {
+        "name": "National Coalition of Latino Officers",
+        "type": "Organization"
+      },
+      {
+        "name": "Asian American Law Enforcement Assoc.",
+        "type": "Organization"
+      }
+    ]
+  },
+  "classification": {
+    "documentType": "form",
+    "confidence": 1,
+    "rationale": "The document is explicitly titled 'Contractor Workforce Diversity Questionnaire' and is structured with numbered questions, 'Yes/No' options, blank lines for written responses, and tables designed for data entry. It is clearly intended to collect specific information from a respondent.",
+    "signals": [
+      "Document title includes 'Questionnaire'",
+      "Contains numbered questions with 'Yes/No' checkboxes",
+      "Includes blank lines for open-ended text responses",
+      "Features tables ('Employee Breakdown Table') for structured data entry",
+      "Provides instructions for completing specific sections"
+    ]
+  },
+  "confidence": {
+    "overall": 0.941,
+    "perField": {
+      "title": 1,
+      "summary": 0.95,
+      "keyFacts": 0.95,
+      "dates": 1,
+      "amounts": 1,
+      "entities": 0.98
+    },
+    "flags": [],
+    "requiresReview": false,
+    "modelConfidence": 0.95,
+    "readerConfidence": 0.92
+  },
+  "rawText": "Contractor Workforce Diversity Questionnaire\n\nA diverse workforce refers to the similarities and differences among employees in terms of age, cultural background, physical abilities and disabilities, race, religion, gender, and sexual orientation. A diverse workforce results in greater productivity, engagement and innovation among the employees of a business. The workforce of the City of Durham is diverse and directly benefits from diversity in hiring practices of the contractors that do business in the City of Durham. The City of Durham is committed to the promotion of a diverse workforce within its own workforce and the workforce of contractors that perform work for, or deliver goods or services to, the City.\n\nThe information requested in this questionnaire is intended to encourage the candidate, which is defined as the person, firm or corporation interested in contracting with the City, to engage in diverse workforce hiring practices as in the best interest of the City and the greater Durham community. The following questions focus on your efforts to recruit and maintain a diverse workforce and to provide your business with resources and recommendations on how to create and maintain a diverse workforce.\n\n1. Do the management and professional positions within your business include women and minorities?\nYes ____ No ____\nIf yes, please provide number(s) and positions:\nNumber of Women ____\nPosition title: ____________________________________________________\n____________________________________________________\nNumber of Minorities ____\nPosition title: ____________________________________________________\n____________________________________________________\n\n2. Please respond to the following efforts you make to create and maintain a more diverse workforce:\n(a) When you recruit for employees, do you only recruit by word-of-mouth?\nYes ____ No ____\n[Note: Reliance on word-of-mouth recruiting alone is unlikely to result in a diverse workforce.]\n\n(b) Do you focus any recruitment efforts in the local Durham area?\nYes ____ No ____\nIf, yes, please provide examples how you focus recruitment to the local Durham area:\n____________________________________________________\n____________________________________________________\n____________________________________________________\n\n(c) Do you utilize any women/minority-focused LinkedIn groups and/or other professional or non-professional women/minority groups?\nYes ____ No ____\nIf, yes, please provide examples:\n____________________________________________________\n____________________________________________________\n____________________________________________________\n\n(d) Do you regularly recruit from HBCUs (Historically Black Colleges and Universities) and/or other minority-focused colleges and universities?\nYes ____ No ____\nIf, yes, please provide names of the schools:\n____________________________________________________\n____________________________________________________\n____________________________________________________\n\n(e) Do you attend minority-focused career fairs?\nYes ____ No ____\nIf, yes, please provide names of examples:\n____________________________________________________\n____________________________________________________\n____________________________________________________\n\n(f) Do you participate in Durham youth internship programs?\nYes ____ No ____\nIf, yes, please provide names of examples:\n____________________________________________________\n____________________________________________________\n____________________________________________________\n\n3. Please list the efforts your company makes to promote or create a more diverse workforce that may not be listed above under question No. 2.\n____________________________________________________\n____________________________________________________\n____________________________________________________\n____________________________________________________\n\n4. Do you believe your business, including all employees, has a diverse workforce?\nYes ____ No ____\nEnter the total number of employees that work for your business ____\nPlease provide the reasons why you believe you have, or do not have, a diverse workforce:\n____________________________________________________\n____________________________________________________\n____________________________________________________\n____________________________________________________\n\n5. How would you characterize the nature of the majority of your workforce:\n(a) Professional and skilled (includes technicians and clerical) workers:\nYes ____ No ____\n(b) Mostly unskilled workers and laborers:\nYes ____ No ____\n\n(c) Mix of professional, skilled and unskilled workers and labors:\nYes ____ No ____\n\n6. To assist the City in determining the effectiveness of your diverse workforce hiring practices, please complete the following Employee Breakdown Table(s) to show your current employee diversity breakdown:\n[Instructions: Complete Part A for the primary location where the goods and services that are the subject of the bid/proposal are to be made or provided. If the parent company or other locations of the business are providing any substantial portion of the goods or services, then the business must also complete Part B, for the consolidated company.]\n\nPart A - Employee Diversity Breakdown Table for Primary Location\nEmployment Category | Total Employees | Total Males | Total Females | Male Categories: White | Black | Hispanic | Asian or Pacific Islander | Indian or Alaskan Native | Female Categories: White | Black | Hispanic | Asian or Pacific Island | Indian or Alaskan Native\nProject Manger | | | | | | | | | | | | |\nProfessional | | | | | | | | | | | | |\nLabor | | | | | | | | | | | | |\nClerical | | | | | | | | | | | | |\nTotals | | | | | | | | | | | | |\n\nPart B - Employee Diversity Breakdown for the Consolidated Company\nEmployment Category | Total Employees | Total Males | Total Females | Male Categories: White | Black | Hispanic | Asian or Pacific Islander | Indian or Alaskan Native | Female Categories: White | Black | Hispanic | Asian or Pacific Island | Indian or Alaskan Native\nProject Manger | | | | | | | | | | | | |\nProfessional | | | | | | | | | | | | |\nLabor | | | | | | | | | | | | |\nClerical | | | | | | | | | | | | |\nTotals | | | | | | | | | | | | |\n\nResources -The City of Durham advertises job postings to a variety of sources in its own pursuit of a diverse workforce. The following resources are sources used by the City of Durham and others and are being provided to assist you in your recruitment of a more diverse workforce.\nCategory | Organization | Website\nProfessionals | American Women's Society of Certified Public Accountants | www.awscpa.org\nProfessionals | Accounting & Financial Women's Alliance | www.afwa.org\nProfessional/Technical | Society of Women Engineers | www.societyofwomenengineers.swe.org\nProfessionals | American Business Women's Assoc. | www.abwa.org\nProfessionals | Association for Women in Science | www.awis.org\nProfessionals | Women in Engineering | www.womeng.org\nProfessionals | Women in Technology | www.womenintechnology.org\nProfessionals | Women in I.T | www.womeninit.org\nProfessionals | URISA | www.urisa.org\nProfessionals | Women in GIS | www.womeningis.org\nProfessionals | Supporting Women in Geography & GIS | www.swiggis-austin.org\nProfessionals | Women's Transportation Seminar | www.wtsinternational.org\nProfessionals | Society of Asian Scientists and Engineers | https://www.saseconnect.org/\nProfessionals | National Organization of Minority Architects | https://www.noma.net/professional/north-carolina\nProfessionals | North Carolina Society of Hispanic Professionals | https://www.thencshp.org\nProfessionals | Association of Asian American Architects & Engineers | https://www.aaaesc.org\nProfessionals | Minority Professionals Network | http://www.minorityprofessionalnetwork.com\nGen. Construction | National Association of Black Women in Construction | https://nabwic.org\nChamber of Commerce | Carolinas Asian American Chamber of Commerce | https://caacc.com\nSkilled Craft | Hispanic Arborist Assoc. | www.hispanicarboristassociation.com\nSkilled Craft | Electrical Workers Minority Caucus | www.ibew-ewmc/org\nSkilled Craft | Women in Manufacturing | www.womeninmanufacturing.org\nSkilled Craft | Rainbow PUSH Automotive Project | www.automotiveproject.org\nSkilled Craft | Women in Automotive | https://womeninautomotive.com/\nService/Maintenance | Conf. of Minority Transportation Officials | www.comto.org\nService/Maintenance | Coalition of Labor Union Women | www.cluw.org\nService/Maintenance | National Assoc. of Women in Construction | www.nawic.org\nProtect and Serve | National Assoc. of Latino Firefighters | www.nahf.org\nProtect and Serve | Int. Assoc. of Black Firefighters | www.iabpf.org\nProtect and Serve | Int. Assoc. of Women in Fire & Emergency Services | www.i-women.org\nProtect and Serve | National Assoc. of Women Law Enforcement Officers | www.nawlee.org\nProtect and Serve | National Latino Law Enforcement Org. | www.nlleo.com\nProtect and Serve | National Coalition of Latino Officers | www.latino-officers.org\nProtect and Serve | Asian American Law Enforcement Assoc. | www.asianamericanlawenforementassociation.org",
+  "sanitizedText": "Contractor Workforce Diversity Questionnaire\n\nA diverse workforce refers to the similarities and differences among employees in terms of age, cultural background, physical abilities and disabilities, race, religion, gender, and orientation. A diverse workforce results in greater productivity, engagement and innovation among the employees of a business. The workforce of the City of Durham is diverse and directly benefits from diversity in hiring practices of the contractors that do business in the City of Durham. The City of Durham is committed to the promotion of a diverse workforce within its own workforce and the workforce of contractors that perform work for, or deliver goods or services to, the City.\n\nThe information requested in this questionnaire is intended to encourage the candidate, which is defined as the person, firm or corporation interested in contracting with the City, to engage in diverse workforce hiring practices as in the best interest of the City and the greater Durham community. The following questions focus on your efforts to recruit and maintain a diverse workforce and to provide your business with resources and recommendations on how to create and maintain a diverse workforce.\n\n1. Do the management and professional positions within your business include women and minorities?\nYes ____ No ____\nIf yes, please provide number(s) and positions:\nNumber of Women ____\nPosition title: ____________________________________________________\n____________________________________________________\nNumber of Minorities ____\nPosition title: ____________________________________________________\n____________________________________________________\n\n2. Please respond to the following efforts you make to create and maintain a more diverse workforce:\n(a) When you recruit for employees, do you only recruit by word-of-mouth?\nYes ____ No ____\n[Note: Reliance on word-of-mouth recruiting alone is unlikely to result in a diverse workforce.]\n\n(b) Do you focus any recruitment efforts in the local Durham area?\nYes ____ No ____\nIf, yes, please provide examples how you focus recruitment to the local Durham area:\n____________________________________________________\n____________________________________________________\n____________________________________________________\n\n(c) Do you utilize any women/minority-focused LinkedIn groups and/or other professional or non-professional women/minority groups?\nYes ____ No ____\nIf, yes, please provide examples:\n____________________________________________________\n____________________________________________________\n____________________________________________________\n\n(d) Do you regularly recruit from HBCUs (Historically Black Colleges and Universities) and/or other minority-focused colleges and universities?\nYes ____ No ____\nIf, yes, please provide names of the schools:\n____________________________________________________\n____________________________________________________\n____________________________________________________\n\n(e) Do you attend minority-focused career fairs?\nYes ____ No ____\nIf, yes, please provide names of examples:\n____________________________________________________\n____________________________________________________\n____________________________________________________\n\n(f) Do you participate in Durham youth internship programs?\nYes ____ No ____\nIf, yes, please provide names of examples:\n____________________________________________________\n____________________________________________________\n____________________________________________________\n\n3. Please list the efforts your company makes to promote or create a more diverse workforce that may not be listed above under question No. 2.\n____________________________________________________\n____________________________________________________\n____________________________________________________\n____________________________________________________\n\n4. Do you believe your business, including all employees, has a diverse workforce?\nYes ____ No ____\nEnter the total number of employees that work for your business ____\nPlease provide the reasons why you believe you have, or do not have, a diverse workforce:\n____________________________________________________\n____________________________________________________\n____________________________________________________\n____________________________________________________\n\n5. How would you characterize the nature of the majority of your workforce:\n(a) Professional and skilled (includes technicians and clerical) workers:\nYes ____ No ____\n(b) Mostly unskilled workers and laborers:\nYes ____ No ____\n\n(c) Mix of professional, skilled and unskilled workers and labors:\nYes ____ No ____\n\n6. To assist the City in determining the effectiveness of your diverse workforce hiring practices, please complete the following Employee Breakdown Table(s) to show your current employee diversity breakdown:\n[Instructions: Complete Part A for the primary location where the goods and services that are the subject of the bid/proposal are to be made or provided. If the parent company or other locations of the business are providing any substantial portion of the goods or services, then the business must also complete Part B, for the consolidated company.]\n\nPart A - Employee Diversity Breakdown Table for Primary Location\nEmployment Category | Total Employees | Total Males | Total Females | Male Categories: White | Black | Hispanic | Asian or Pacific Islander | Indian or Alaskan Native | Female Categories: White | Black | Hispanic | Asian or Pacific Island | Indian or Alaskan Native\nProject Manger | | | | | | | | | | | | |\nProfessional | | | | | | | | | | | | |\nLabor | | | | | | | | | | | | |\nClerical | | | | | | | | | | | | |\nTotals | | | | | | | | | | | | |\n\nPart B - Employee Diversity Breakdown for the Consolidated Company\nEmployment Category | Total Employees | Total Males | Total Females | Male Categories: White | Black | Hispanic | Asian or Pacific Islander | Indian or Alaskan Native | Female Categories: White | Black | Hispanic | Asian or Pacific Island | Indian or Alaskan Native\nProject Manger | | | | | | | | | | | | |\nProfessional | | | | | | | | | | | | |\nLabor | | | | | | | | | | | | |\nClerical | | | | | | | | | | | | |\nTotals | | | | | | | | | | | | |\n\nResources -The City of Durham advertises job postings to a variety of sources in its own pursuit of a diverse workforce. The following resources are sources used by the City of Durham and others and are being provided to assist you in your recruitment of a more diverse workforce.\nCategory | Organization | Website\nProfessionals | American Women's Society of Certified Public Accountants | www.awscpa.org\nProfessionals | Accounting & Financial Women's Alliance | www.afwa.org\nProfessional/Technical | Society of Women Engineers | www.societyofwomenengineers.swe.org\nProfessionals | American Business Women's Assoc. | www.abwa.org\nProfessionals | Association for Women in Science | www.awis.org\nProfessionals | Women in Engineering | www.womeng.org\nProfessionals | Women in Technology | www.womenintechnology.org\nProfessionals | Women in I.T | www.womeninit.org\nProfessionals | URISA | www.urisa.org\nProfessionals | Women in GIS | www.womeningis.org\nProfessionals | Supporting Women in Geography & GIS | www.swiggis-austin.org\nProfessionals | Women's Transportation Seminar | www.wtsinternational.org\nProfessionals | Society of Asian Scientists and Engineers | https://www.saseconnect.org/\nProfessionals | National Organization of Minority Architects | https://www.noma.net/professional/north-carolina\nProfessionals | North Carolina Society of Hispanic Professionals | https://www.thencshp.org\nProfessionals | Association of Asian American Architects & Engineers | https://www.aaaesc.org\nProfessionals | Minority Professionals Network | http://www.minorityprofessionalnetwork.com\nGen. Construction | National Association of Black Women in Construction | https://nabwic.org\nChamber of Commerce | Carolinas Asian American Chamber of Commerce | https://caacc.com\nSkilled Craft | Hispanic Arborist Assoc. | www.hispanicarboristassociation.com\nSkilled Craft | Electrical Workers Minority Caucus | www.ibew-ewmc/org\nSkilled Craft | Women in Manufacturing | www.womeninmanufacturing.org\nSkilled Craft | Rainbow PUSH Automotive Project | www.automotiveproject.org\nSkilled Craft | Women in Automotive | https://womeninautomotive.com/\nService/Maintenance | Conf. of Minority Transportation Officials | www.comto.org\nService/Maintenance | Coalition of Labor Union Women | www.cluw.org\nService/Maintenance | National Assoc. of Women in Construction | www.nawic.org\nProtect and Serve | National Assoc. of Latino Firefighters | www.nahf.org\nProtect and Serve | Int. Assoc. of Black Firefighters | www.iabpf.org\nProtect and Serve | Int. Assoc. of Women in Fire & Emergency Services | www.i-women.org\nProtect and Serve | National Assoc. of Women Law Enforcement Officers | www.nawlee.org\nProtect and Serve | National Latino Law Enforcement Org. | www.nlleo.com\nProtect and Serve | National Coalition of Latino Officers | www.latino-officers.org\nProtect and Serve | Asian American Law Enforcement Assoc. | www.asianamericanlawenforementassociation.org",
+  "metadata": {
+    "documentHash": "ffdedd2e8ab33c752333a7f8b44909d7423c145737a16f338da4f9b3f6ea5e9f",
+    "mimeType": "application/pdf",
+    "fileName": "durham_workforce_diversity_questionnaire.pdf",
+    "sizeBytes": 294598,
+    "pageCount": 6,
+    "reader": {
+      "readerId": "google-native-pdf",
+      "readerLabel": "Google native PDF reader",
+      "tier": 1,
+      "model": "google/gemini-2.5-flash",
+      "strategy": "fallback",
+      "sourceReaderIds": [
+        "google-native-pdf"
+      ]
+    },
+    "preflight": {
+      "strategyUsed": "fallback",
+      "reason": "Local text layer looks strong enough to skip parallel OCR."
+    },
+    "attempts": [
+      {
+        "readerId": "google-native-pdf",
+        "readerLabel": "Google native PDF reader",
+        "durationMs": 16627,
+        "succeeded": true,
+        "confidence": 0.92
+      }
+    ],
+    "stageDurationsMs": {
+      "preflight": 0,
+      "read": 16628,
+      "classify": 3291,
+      "extract": 7925
+    },
+    "totalDurationMs": 27883
+  }
+}

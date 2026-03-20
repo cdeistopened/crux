@@ -1,0 +1,12 @@
+{
+  "documentType": "form",
+  "confidence": 1,
+  "rationale": "The document is explicitly titled 'Contractor Workforce Diversity Questionnaire' and is structured with numbered questions, 'Yes/No' options, blank lines for written responses, and tables designed for data entry. It is clearly intended to collect specific information from a respondent.",
+  "signals": [
+    "Document title includes 'Questionnaire'",
+    "Contains numbered questions with 'Yes/No' checkboxes",
+    "Includes blank lines for open-ended text responses",
+    "Features tables ('Employee Breakdown Table') for structured data entry",
+    "Provides instructions for completing specific sections"
+  ]
+}

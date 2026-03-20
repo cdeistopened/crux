@@ -1,0 +1,23 @@
+{
+  "overall": 0.836,
+  "perField": {
+    "documentType": 1,
+    "title": 0.7,
+    "parties": 0.9,
+    "effectiveDate": 1,
+    "terminationDate": 1,
+    "autoRenewal": 1,
+    "governingLaw": 1,
+    "commercialTerms": 0.8,
+    "keyObligations": 0.9,
+    "materialRisks": 0.9
+  },
+  "flags": [
+    "The document is primarily a Request for Proposal (RFP) which outlines the terms for a future contract; many specific contract details (e.g., dates, specific amounts) are placeholders or yet to be determined.",
+    "The extracted 'title' is the title of the Request for Proposal, as the actual contract title in Appendix A is a blank placeholder.",
+    "The document text was truncated, so some information in Appendix A might be incomplete."
+  ],
+  "requiresReview": true,
+  "modelConfidence": 0.8,
+  "readerConfidence": 0.92
+}

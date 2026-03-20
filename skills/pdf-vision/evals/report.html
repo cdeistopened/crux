@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>pdf-maestro Eval Report</title>
+<style>
+body { font-family: -apple-system, system-ui, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; color: #1a1a1a; }
+h1 { border-bottom: 2px solid #333; padding-bottom: 10px; }
+.score-big { font-size: 48px; font-weight: bold; color: #22c55e; }
+.task { border: 1px solid #ddd; border-radius: 8px; margin: 16px 0; padding: 16px; }
+.task-header { display: flex; justify-content: space-between; align-items: center; }
+.pass { color: #22c55e; } .fail { color: #ef4444; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+.badge-pass { background: #dcfce7; color: #166534; } .badge-fail { background: #fee2e2; color: #991b1b; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+td, th { padding: 6px 12px; text-align: left; border-bottom: 1px solid #eee; font-size: 14px; }
+.meta { color: #666; font-size: 13px; }
+</style></head><body>
+<h1>pdf-maestro Eval Report</h1>
+<p class="meta">Generated: 2026-03-07T14:15:24.490932 | Skill version: 0.1.0</p>
+<div class="score-big">96.2%</div>
+<p>25/26 assertions passed across 6 eval tasks</p>
+<hr>
+<div class="task">
+<div class="task-header">
+<h3>table-preservation</h3>
+<span class="badge badge-pass">7/7 — PASS</span>
+</div>
+<p class="meta">Document: irs-1040 | Page: 69 | Confidence: 1.0 | Time: 20.1s | 9,575 chars</p>
+<table><tr><td><span class="pass">PASS</span></td><td>Table headers present</td><td class='meta'>Looking for: 'At least...' — found</td></tr>
+<tr><td><span class="pass">PASS</span></td><td>First data row present</td><td class='meta'>Looking for: '| 3,000 |...' — found</td></tr>
+<tr><td><span class="pass">PASS</span></td><td>Last data row present</td><td class='meta'>Looking for: '| 11,950 | 12,000 |...' — found</td></tr>
+<tr><td><span class="pass">PASS</span></td><td>Column header not garbled</td><td class='meta'>Looking for: 'Married filing jointly...' — found</td></tr>
+<tr><td><span class="pass">PASS</span></td><td>No broken hyphenation in headers</td><td class='meta'>Should NOT contain: 'sepa-
+rately...' — clean</td></tr>
+<tr><td><span class="pass">PASS</span></td><td>No watermark metadata leaking</td><td class='meta'>Should NOT contain: 'Fileid:...' — clean</td></tr>
+<tr><td><span class="pass">PASS</span></td><td>Sufficient content extracted</td><td class='meta'>Length: 9,575 chars (min: 5,000)</td></tr>
+</table></div>
+<div class="task">
+<div class="task-header">
+<h3>flowchart-structure</h3>
+<span class="badge badge-pass">6/6 — PASS</span>
+</div>
+<p class="meta">Document: irs-1040 | Page: 10 | Confidence: 1.0 | Time: 3.0s | 2,307 chars</p>
+<table><tr><td><span class="pass">PASS</span></td><td>Chart title present</td><td class='meta'>Looking for: 'Chart B...' — found</td></tr>
+<tr><td><span class="pass">PASS</span></td><td>First branch present</td><td class='meta'>Looking for: 'Single dependents...' — found</td></tr>
+<tr><td><span class="pass">PASS</span></td><td>Second branch present</td><td class='meta'>Looking for: 'Married dependents...' — found</td></tr>
+<tr><td><span class="pass">PASS</span></td><td>Dollar thresholds preserved</td><td class='meta'>Looking for: '$1,350...' — found</td></tr>
+<tr><td><span class="pass">PASS</span></td><td>Income threshold preserved</td><td class='meta'>Looking for: '$15,750...' — found</td></tr>
+<tr><td><span class="pass">PASS</span></td><td>Decision paths as nested lists</td><td class='meta'>Nested lists found</td></tr>
+</table></div>
+<div class="task">
+<div class="task-header">
+<h3>two-column-reading-order</h3>
+<span class="badge badge-pass">3/3 — PASS</span>
+</div>
+<p class="meta">Document: irs-1040 | Page: 20 | Confidence: 1.0 | Time: 4.5s | 5,771 chars</p>
+<table><tr><td><span class="pass">PASS</span></td><td>No cross-column reading (the pdfplumber failure mode)</td><td class='meta'>Should NOT contain: 'od last year to figure the taxable part...' — clean</td></tr>
+<tr><td><span class="pass">PASS</span></td><td>Both columns extracted</td><td class='meta'>Length: 5,771 chars (min: 3,000)</td></tr>
+<tr><td><span class="pass">PASS</span></td><td>Sentences are complete, not fragments from cross-column merging</td><td class='meta'>Fragment ratio: 22.2% (max 30%)</td></tr>
+</table></div>
+<div class="task">
+<div class="task-header">
+<h3>rfp-requirements-extraction</h3>
+<span class="badge badge-pass">4/4 — PASS</span>
+</div>
+<p class="meta">Document: rfp-legal-ops | Page: full | Confidence: 1.0 | Time: 43.9s | 73,695 chars</p>
+<table><tr><td><span class="pass">PASS</span></td><td>Section headers converted to ## markdown</td><td class='meta'>Headers found</td></tr>
+<tr><td><span class="pass">PASS</span></td><td>Requirements preserved as bullet/numbered lists</td><td class='meta'>Lists found</td></tr>
+<tr><td><span class="pass">PASS</span></td><td>YAML frontmatter with metadata</td><td class='meta'>Frontmatter found</td></tr>
+<tr><td><span class="pass">PASS</span></td><td>Average confidence above threshold</td><td class='meta'>Confidence: 1.00 (min: 0.7)</td></tr>
+</table></div>
+<div class="task">
+<div class="task-header">
+<h3>government-rfi-tables</h3>
+<span class="badge badge-fail">2/3 — PARTIAL</span>
+</div>
+<p class="meta">Document: rfi-ai-infrastructure | Page: full | Confidence: 0.8 | Time: 43.4s | 52,001 chars</p>
+<table><tr><td><span class="fail">FAIL</span></td><td>Tables converted to markdown format</td><td class='meta'>Tables not found</td></tr>
+<tr><td><span class="pass">PASS</span></td><td>YAML frontmatter present</td><td class='meta'>Frontmatter found</td></tr>
+<tr><td><span class="pass">PASS</span></td><td>Confidence above threshold</td><td class='meta'>Confidence: 0.80 (min: 0.7)</td></tr>
+</table></div>
+<div class="task">
+<div class="task-header">
+<h3>short-doc-efficiency</h3>
+<span class="badge badge-pass">3/3 — PASS</span>
+</div>
+<p class="meta">Document: rfp-stargate | Page: full | Confidence: 1.0 | Time: 9.6s | 10,814 chars</p>
+<table><tr><td><span class="pass">PASS</span></td><td>Processed in one chunk (no unnecessary splitting)</td><td class='meta'>Chunks: 1</td></tr>
+<tr><td><span class="pass">PASS</span></td><td>High confidence for clean short doc</td><td class='meta'>Confidence: 1.00 (min: 0.85)</td></tr>
+<tr><td><span class="pass">PASS</span></td><td>Under 30 seconds for 6 pages</td><td class='meta'>Time: 6.9s (max: 30s)</td></tr>
+</table></div>
+<hr><h2>Baseline Comparison</h2>
+<table><tr><th>Method</th><th>IRS Page 69 (Tax Table)</th><th>IRS Page 10 (Flowchart)</th><th>IRS Page 20 (Two-Column)</th></tr>
+<tr><td><b>pypdf</b></td><td>Headers garbled, no table structure</td><td>Text extracted, structure lost</td><td>Partial cross-column issues</td></tr>
+<tr><td><b>pdfplumber</b></td><td>Empty (0 chars)</td><td>Empty (0 chars)</td><td>Cross-column reading destroys text</td></tr>
+<tr><td><b>pdf-maestro</b></td><td>Full markdown table, all columns aligned</td><td>Clean decision tree with nested lists</td><td>Correct reading order, coherent paragraphs</td></tr>
+</table></body></html>

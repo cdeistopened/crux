@@ -1,0 +1,37 @@
+{
+  "documentHash": "4a623719d3c0dbbed905cb0d3b30fcb59a70211c80df492030570c8f68609607",
+  "mimeType": "application/pdf",
+  "fileName": "durham_RFP_25-0011_chatbot.pdf",
+  "sizeBytes": 450424,
+  "pageCount": 22,
+  "reader": {
+    "readerId": "google-native-pdf",
+    "readerLabel": "Google native PDF reader",
+    "tier": 1,
+    "model": "google/gemini-2.5-flash",
+    "strategy": "fallback",
+    "sourceReaderIds": [
+      "google-native-pdf"
+    ]
+  },
+  "preflight": {
+    "strategyUsed": "fallback",
+    "reason": "Local text layer looks strong enough to skip parallel OCR."
+  },
+  "attempts": [
+    {
+      "readerId": "google-native-pdf",
+      "readerLabel": "Google native PDF reader",
+      "durationMs": 61652,
+      "succeeded": true,
+      "confidence": 0.92
+    }
+  ],
+  "stageDurationsMs": {
+    "preflight": 0,
+    "read": 61652,
+    "classify": 11248,
+    "extract": 27224
+  },
+  "totalDurationMs": 100285
+}

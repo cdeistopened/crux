@@ -1,0 +1,76 @@
+{
+  "pdf_info": {
+    "path": "/Users/charliedeist/Desktop/New Root Docs/Creative Intelligence Agency/skillathon/pdf-maestro/assets/test-docs/rfp-stargate.pdf",
+    "filename": "rfp-stargate.pdf",
+    "page_count": 6,
+    "file_size_mb": 0.16,
+    "metadata": {
+      "format": "PDF 1.4",
+      "title": "stargate-request-for-proposal-rfp",
+      "author": "",
+      "subject": "",
+      "keywords": "",
+      "creator": "",
+      "producer": "Skia/PDF m134 Google Docs Renderer",
+      "creationDate": "",
+      "modDate": "",
+      "trapped": "",
+      "encryption": null
+    }
+  },
+  "analysis": {
+    "document_type": "other",
+    "language": "english",
+    "is_scanned": true,
+    "scan_quality": "good",
+    "has_two_columns": true,
+    "has_three_columns": false,
+    "has_tables": false,
+    "table_complexity": "none",
+    "has_footnotes": false,
+    "footnote_style": "none",
+    "has_flowcharts": false,
+    "has_images": false,
+    "has_headers_footers": false,
+    "running_header_text": null,
+    "running_footer_text": null,
+    "has_page_numbers": false,
+    "page_number_position": "none",
+    "has_chapter_titles": false,
+    "has_handwriting": false,
+    "has_math_equations": false,
+    "estimated_words_per_page": 300,
+    "text_density": "normal",
+    "recommended_chunk_size": 15,
+    "difficulty": "standard",
+    "special_features": [
+      "bulleted lists",
+      "numbered lists"
+    ],
+    "notes": "The document is a Request for Proposals (RFP) with multiple sections and sub-sections. The layout is primarily two columns on most pages."
+  },
+  "difficulty": "standard",
+  "model_usage": {
+    "gemini-3.1-flash-lite-preview": 6
+  },
+  "chunk_results": [
+    {
+      "chunk_num": 1,
+      "pages": "p1-6",
+      "chars": 10524,
+      "time": 6.901129961013794,
+      "model": "gemini-3.1-flash-lite-preview",
+      "confidence": {
+        "score": 1.0,
+        "issues": [],
+        "words": 1460,
+        "needs_review": false
+      }
+    }
+  ],
+  "total_chars": 10524,
+  "total_time": 6.901129961013794,
+  "avg_confidence": 1.0,
+  "chunks_failed": 0,
+  "timestamp": "2026-03-07T14:15:24.490095"
+}

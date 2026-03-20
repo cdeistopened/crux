@@ -1,0 +1,37 @@
+{
+  "documentHash": "92d6dedb5e8dfeb5107d8c2e8d7ddd143e5d46dc2320ecdca226654411b265b1",
+  "mimeType": "application/pdf",
+  "fileName": "durham_EBOP_fillable_prof_services.pdf",
+  "sizeBytes": 4438232,
+  "pageCount": 13,
+  "reader": {
+    "readerId": "google-native-pdf",
+    "readerLabel": "Google native PDF reader",
+    "tier": 1,
+    "model": "google/gemini-2.5-flash",
+    "strategy": "fallback",
+    "sourceReaderIds": [
+      "google-native-pdf"
+    ]
+  },
+  "preflight": {
+    "strategyUsed": "fallback",
+    "reason": "Local text layer looks strong enough to skip parallel OCR."
+  },
+  "attempts": [
+    {
+      "readerId": "google-native-pdf",
+      "readerLabel": "Google native PDF reader",
+      "durationMs": 22407,
+      "succeeded": true,
+      "confidence": 0.92
+    }
+  ],
+  "stageDurationsMs": {
+    "preflight": 0,
+    "read": 22407,
+    "classify": 4903,
+    "extract": 12341
+  },
+  "totalDurationMs": 40009
+}

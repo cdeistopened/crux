@@ -1,0 +1,60 @@
+{
+  "documentType": "contract",
+  "title": "Request for Proposal (RFP) #25-0011",
+  "parties": [
+    {
+      "name": "City of Durham",
+      "role": "City"
+    },
+    {
+      "name": "Contractor",
+      "role": "Contractor"
+    }
+  ],
+  "effectiveDate": null,
+  "terminationDate": null,
+  "autoRenewal": null,
+  "governingLaw": "North Carolina",
+  "commercialTerms": [
+    "Compensation will be on a milestone basis, aligned with project phases, with progress payments issued upon successful completion of each phase.",
+    "Expenses should be bundled into project costs unless otherwise specified and approved by the City.",
+    "The total dollar amount to be paid under this contract by the City to the Contractor shall not exceed a specified amount.",
+    "Contractor shall send invoices to the City on a monthly basis.",
+    "Within thirty days after the City receives an invoice, the City shall send the Contractor a check or electronic funds transfer in payment for all undisputed amounts contained in the invoice.",
+    "The livable wage rate is $19.58 per hour through June 30, 2025."
+  ],
+  "keyObligations": [
+    "Provide implementation of a comprehensive chatbot to improve communication between the City of Durham and its residents.",
+    "Provide and implement an AI Conversational Web Chatbot.",
+    "Chatbot must answer FAQs using information from the City's website and provide direct links when needed.",
+    "Chatbot must handle customer support and help desk requests, covering a wide range of municipal services.",
+    "Chatbot must recognize when a question is beyond its capabilities and provide alternative contact options.",
+    "Chatbot must support multiple languages to enhance accessibility for diverse residents.",
+    "Chatbot must allow residents to make inquiries, report issues, and request assistance related to City services.",
+    "Chatbot must provide real-time updates in case of emergencies or service disruptions.",
+    "Maintain Commercial General Liability insurance of no less than $1,000,000 each occurrence and $2,000,000 aggregate.",
+    "Maintain Automobile Liability insurance of no less than $1,000,000 Combined Single Limit.",
+    "Maintain Umbrella or Excess Liability insurance with Annual Aggregate limits not less than the highest 'Each Occurrence' limit for required policies.",
+    "Maintain Worker's Compensation Insurance in accordance with Chapter 97 of the North Carolina General Statutes and with Employer Liability limits of no less than $1,000,000 for each accident, each employee, and policy limit, including a waiver of subrogation.",
+    "Maintain Cyber Liability insurance of no less than $1,000,000 each occurrence and $2,000,000 aggregate.",
+    "Endorse the City as an 'Additional Insured' on the Commercial General Liability.",
+    "Provide the City a certificate of insurance evidencing that all required coverage, limits, and endorsements are maintained and in full force and effect.",
+    "Notify the City within five (5) Business Days of non-renewal or cancellation of required insurance coverage or non-compliance.",
+    "Affirm that its name does not appear on the list of companies engaged in a boycott of Israel or on a list of companies engaging in investment activities in Iran.",
+    "Comply with the written procedures and policies adopted by the City department or office primarily responsible for administering this contract during a public health emergency.",
+    "Comply with all applicable law.",
+    "Comply with all applicable provisions of Chapter 34 of the Durham City code (Non-Discrimination) and explicitly require the same of its subcontractors.",
+    "Comply with all applicable provisions of Article III of Chapter 18 of the Durham City Code (Equal Business Opportunities Ordinance).",
+    "Comply with the requirements of Article 2 of Chapter 64 of the NCGS regarding E-Verify.",
+    "Obtain and provide, without additional cost to the City, all labor, materials, equipment, transportation, facilities, services, permits, and licenses necessary to perform the Work."
+  ],
+  "materialRisks": [
+    "Contractor shall defend, indemnify, and save harmless Indemnitees from and against all Charges that arise in any manner from, in connection with, or out of the City's non-disclosure of trade secret records.",
+    "Contractor shall defend, indemnify, and save harmless Indemnitees from and against all Charges that arise in any manner from, in connection with, or out of the Work or any act or omission of the Contractor or its Derivative Parties.",
+    "If the Contractor fails to perform the Work in accordance with the required schedule, the City may perform or cause to be performed some or all of the Work, and the Contractor shall reimburse the City for additional costs incurred.",
+    "A contract between a company named on the NC State Treasurer's lists regarding Iran or Boycott of Israel and the City may be void.",
+    "The City may terminate this contract for convenience without cause, with the Contractor receiving an equitable amount for costs (excluding profit) and a $100 TFC fee.",
+    "Without the City's written consent, the Contractor shall not assign any of its rights or duties that arise out of this contract.",
+    "Failure of the Contractor to comply with the Equal Business Opportunities Ordinance shall be a material breach of contract which may result in the rescission or termination of this contract."
+  ]
+}

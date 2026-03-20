@@ -1,0 +1,232 @@
+{
+  "skill": "pdf-maestro",
+  "skill_version": "0.1.0",
+  "timestamp": "2026-03-07T14:15:24.490932",
+  "tasks": [
+    {
+      "task_id": "table-preservation",
+      "document": "irs-1040",
+      "page": 69,
+      "model": "gemini-3.1-flash-lite-preview",
+      "difficulty": "standard",
+      "time": 20.1,
+      "confidence": 1.0,
+      "content_length": 9575,
+      "assertions": [
+        {
+          "passed": true,
+          "description": "Table headers present",
+          "details": "Looking for: 'At least...' \u2014 found"
+        },
+        {
+          "passed": true,
+          "description": "First data row present",
+          "details": "Looking for: '| 3,000 |...' \u2014 found"
+        },
+        {
+          "passed": true,
+          "description": "Last data row present",
+          "details": "Looking for: '| 11,950 | 12,000 |...' \u2014 found"
+        },
+        {
+          "passed": true,
+          "description": "Column header not garbled",
+          "details": "Looking for: 'Married filing jointly...' \u2014 found"
+        },
+        {
+          "passed": true,
+          "description": "No broken hyphenation in headers",
+          "details": "Should NOT contain: 'sepa-\nrately...' \u2014 clean"
+        },
+        {
+          "passed": true,
+          "description": "No watermark metadata leaking",
+          "details": "Should NOT contain: 'Fileid:...' \u2014 clean"
+        },
+        {
+          "passed": true,
+          "description": "Sufficient content extracted",
+          "details": "Length: 9,575 chars (min: 5,000)"
+        }
+      ],
+      "passed": 7,
+      "total": 7,
+      "score": 1.0
+    },
+    {
+      "task_id": "flowchart-structure",
+      "document": "irs-1040",
+      "page": 10,
+      "model": "gemini-3.1-flash-lite-preview",
+      "difficulty": "standard",
+      "time": 3.0,
+      "confidence": 1.0,
+      "content_length": 2307,
+      "assertions": [
+        {
+          "passed": true,
+          "description": "Chart title present",
+          "details": "Looking for: 'Chart B...' \u2014 found"
+        },
+        {
+          "passed": true,
+          "description": "First branch present",
+          "details": "Looking for: 'Single dependents...' \u2014 found"
+        },
+        {
+          "passed": true,
+          "description": "Second branch present",
+          "details": "Looking for: 'Married dependents...' \u2014 found"
+        },
+        {
+          "passed": true,
+          "description": "Dollar thresholds preserved",
+          "details": "Looking for: '$1,350...' \u2014 found"
+        },
+        {
+          "passed": true,
+          "description": "Income threshold preserved",
+          "details": "Looking for: '$15,750...' \u2014 found"
+        },
+        {
+          "passed": true,
+          "description": "Decision paths as nested lists",
+          "details": "Nested lists found"
+        }
+      ],
+      "passed": 6,
+      "total": 6,
+      "score": 1.0
+    },
+    {
+      "task_id": "two-column-reading-order",
+      "document": "irs-1040",
+      "page": 20,
+      "model": "gemini-3.1-flash-lite-preview",
+      "difficulty": "standard",
+      "time": 4.5,
+      "confidence": 1.0,
+      "content_length": 5771,
+      "assertions": [
+        {
+          "passed": true,
+          "description": "No cross-column reading (the pdfplumber failure mode)",
+          "details": "Should NOT contain: 'od last year to figure the taxable part...' \u2014 clean"
+        },
+        {
+          "passed": true,
+          "description": "Both columns extracted",
+          "details": "Length: 5,771 chars (min: 3,000)"
+        },
+        {
+          "passed": true,
+          "description": "Sentences are complete, not fragments from cross-column merging",
+          "details": "Fragment ratio: 22.2% (max 30%)"
+        }
+      ],
+      "passed": 3,
+      "total": 3,
+      "score": 1.0
+    },
+    {
+      "task_id": "rfp-requirements-extraction",
+      "document": "rfp-legal-ops",
+      "page": "full",
+      "model": {
+        "gemini-3.1-flash-lite-preview": 25
+      },
+      "time": 43.9,
+      "confidence": 1.0,
+      "content_length": 73695,
+      "assertions": [
+        {
+          "passed": true,
+          "description": "Section headers converted to ## markdown",
+          "details": "Headers found"
+        },
+        {
+          "passed": true,
+          "description": "Requirements preserved as bullet/numbered lists",
+          "details": "Lists found"
+        },
+        {
+          "passed": true,
+          "description": "YAML frontmatter with metadata",
+          "details": "Frontmatter found"
+        },
+        {
+          "passed": true,
+          "description": "Average confidence above threshold",
+          "details": "Confidence: 1.00 (min: 0.7)"
+        }
+      ],
+      "passed": 4,
+      "total": 4,
+      "score": 1.0
+    },
+    {
+      "task_id": "government-rfi-tables",
+      "document": "rfi-ai-infrastructure",
+      "page": "full",
+      "model": {
+        "gemini-3.1-flash-lite-preview": 42
+      },
+      "time": 43.4,
+      "confidence": 0.8,
+      "content_length": 52001,
+      "assertions": [
+        {
+          "passed": false,
+          "description": "Tables converted to markdown format",
+          "details": "Tables not found"
+        },
+        {
+          "passed": true,
+          "description": "YAML frontmatter present",
+          "details": "Frontmatter found"
+        },
+        {
+          "passed": true,
+          "description": "Confidence above threshold",
+          "details": "Confidence: 0.80 (min: 0.7)"
+        }
+      ],
+      "passed": 2,
+      "total": 3,
+      "score": 0.67
+    },
+    {
+      "task_id": "short-doc-efficiency",
+      "document": "rfp-stargate",
+      "page": "full",
+      "model": {
+        "gemini-3.1-flash-lite-preview": 6
+      },
+      "time": 9.6,
+      "confidence": 1.0,
+      "content_length": 10814,
+      "assertions": [
+        {
+          "passed": true,
+          "description": "Processed in one chunk (no unnecessary splitting)",
+          "details": "Chunks: 1"
+        },
+        {
+          "passed": true,
+          "description": "High confidence for clean short doc",
+          "details": "Confidence: 1.00 (min: 0.85)"
+        },
+        {
+          "passed": true,
+          "description": "Under 30 seconds for 6 pages",
+          "details": "Time: 6.9s (max: 30s)"
+        }
+      ],
+      "passed": 3,
+      "total": 3,
+      "score": 1.0
+    }
+  ],
+  "total_passed": 25,
+  "total_assertions": 26
+}

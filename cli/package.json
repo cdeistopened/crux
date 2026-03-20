@@ -1,0 +1,31 @@
+{
+  "name": "crux",
+  "version": "1.0.0",
+  "description": "Content triage powered by AI skills — 9 tools that turn any URL into clean markdown",
+  "type": "module",
+  "license": "MIT",
+  "author": "Charlie Deist",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cdeistopened/crux"
+  },
+  "homepage": "https://github.com/cdeistopened/crux",
+  "bin": {
+    "crux": "src/cli.ts"
+  },
+  "scripts": {
+    "crux": "bun run src/cli.ts",
+    "dashboard": "bun run ../dashboard/server.ts",
+    "podcast": "bun run ../skills/podcast-ingest/scripts/ingest.ts",
+    "youtube": "bun run ../skills/youtube-ingest/scripts/ingest.ts",
+    "rss": "bun run ../skills/rss-digest/scripts/digest.ts",
+    "scrape": "bun run ../skills/web-scrape/scripts/scrape.ts",
+    "ocr": "bun run ../skills/pdf-ocr/scripts/ocr.ts"
+  },
+  "dependencies": {
+    "defuddle": "^0.13.0",
+    "fast-xml-parser": "^4.5.0",
+    "pdf-lib": "^1.17.1",
+    "playwright": "^1.58.2"
+  }
+}

@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+bun.lock
+
+# User data (generated at runtime)
+tracking.json
+watchlist.json
+annotations.json
+.last-run.json
+output/
+
+# Config with secrets
+.env
+.env.local
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Example files ARE tracked
+!watchlist.example.json

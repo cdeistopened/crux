@@ -1,0 +1,124 @@
+{
+  "pdf_info": {
+    "path": "/Users/charliedeist/Desktop/New Root Docs/Creative Intelligence Agency/skillathon/pdf-maestro/assets/test-docs/rfi-ai-infrastructure.pdf",
+    "filename": "rfi-ai-infrastructure.pdf",
+    "page_count": 42,
+    "file_size_mb": 3.1,
+    "metadata": {
+      "format": "PDF 1.7",
+      "title": "",
+      "author": "Benes, Keith",
+      "subject": "",
+      "keywords": "",
+      "creator": "Microsoft Word",
+      "producer": "",
+      "creationDate": "D:20250321074609-07'00'",
+      "modDate": "D:20250321074609-07'00'",
+      "trapped": "",
+      "encryption": null
+    }
+  },
+  "analysis": {
+    "document_type": "other",
+    "language": "english",
+    "is_scanned": true,
+    "scan_quality": "clean",
+    "has_two_columns": true,
+    "has_three_columns": false,
+    "has_tables": true,
+    "table_complexity": "simple",
+    "has_footnotes": false,
+    "footnote_style": "none",
+    "has_flowcharts": false,
+    "has_images": false,
+    "has_headers_footers": true,
+    "running_header_text": null,
+    "running_footer_text": null,
+    "has_page_numbers": true,
+    "page_number_position": "bottom-center",
+    "has_chapter_titles": false,
+    "has_handwriting": false,
+    "has_math_equations": false,
+    "estimated_words_per_page": 350,
+    "text_density": "normal",
+    "recommended_chunk_size": 15,
+    "difficulty": "standard",
+    "special_features": [
+      "request for information",
+      "list of sites",
+      "contact information"
+    ],
+    "notes": "The document is a Request for Information (RFI) from the Department of Energy regarding Artificial Intelligence Infrastructure on DOE Lands. It includes a table of contents and lists of potential sites. The scan quality is good, but it is a scanned document with two columns."
+  },
+  "difficulty": "standard",
+  "model_usage": {
+    "gemini-3.1-flash-lite-preview": 42
+  },
+  "chunk_results": [
+    {
+      "chunk_num": 1,
+      "pages": "p1-12",
+      "chars": 32121,
+      "time": 15.9340500831604,
+      "model": "gemini-3.1-flash-lite-preview",
+      "confidence": {
+        "score": 0.95,
+        "issues": [
+          "unbalanced bold markers"
+        ],
+        "words": 4569,
+        "needs_review": false
+      }
+    },
+    {
+      "chunk_num": 2,
+      "pages": "p13-24",
+      "chars": 4732,
+      "time": 7.1084840297698975,
+      "model": "gemini-3.1-flash-lite-preview",
+      "confidence": {
+        "score": 0.7,
+        "issues": [
+          "very short (672 words, expected ~4200)"
+        ],
+        "words": 672,
+        "needs_review": false
+      }
+    },
+    {
+      "chunk_num": 3,
+      "pages": "p25-36",
+      "chars": 10879,
+      "time": 9.825464248657227,
+      "model": "gemini-3.1-flash-lite-preview",
+      "confidence": {
+        "score": 0.85,
+        "issues": [
+          "short (1594 words, expected ~4200)"
+        ],
+        "words": 1594,
+        "needs_review": false
+      }
+    },
+    {
+      "chunk_num": 4,
+      "pages": "p37-42",
+      "chars": 3952,
+      "time": 4.680394172668457,
+      "model": "gemini-3.1-flash-lite-preview",
+      "confidence": {
+        "score": 0.7,
+        "issues": [
+          "very short (571 words, expected ~2100)"
+        ],
+        "words": 571,
+        "needs_review": false
+      }
+    }
+  ],
+  "total_chars": 51684,
+  "total_time": 37.54839253425598,
+  "avg_confidence": 0.8,
+  "chunks_failed": 0,
+  "timestamp": "2026-03-07T14:15:14.898135"
+}

@@ -1,0 +1,12 @@
+{
+  "documentType": "contract",
+  "confidence": 0.85,
+  "rationale": "The document is explicitly titled 'Request for Proposal (RFP)' and outlines the terms, conditions, and scope of work for a service the City of Durham wishes to procure. While an RFP is a solicitation document, it contains extensive boilerplate contractual language, definitions, legal clauses (e.g., trade secrets, indemnification, insurance, bonds), and explicitly refers to the 'contract' that will be formed based on this RFP. Sections 24-28, for instance, are direct contractual clauses that will govern the relationship. Therefore, it functions as a foundational document for a future legally binding agreement, making 'contract' the most appropriate classification among the given options, despite it being a pre-contractual solicitation.",
+  "signals": [
+    "Document is titled 'Request for Proposal (RFP)'",
+    "Contains detailed 'Scope of Work' and 'Compensation Amount and Schedule'",
+    "Includes sections on 'Contract', 'Trade Secrets and Confidentiality', 'Bonds', and 'Insurance'",
+    "Features boilerplate contractual clauses (e.g., Sec. 24-28) that define terms and conditions for the eventual agreement",
+    "Solicits 'proposals from vendors' for services, leading to a contract"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "overall": 0.941,
+  "perField": {
+    "title": 0.98,
+    "summary": 0.95,
+    "keyFacts": 0.95,
+    "dates": 0.98,
+    "amounts": 0.95,
+    "entities": 0.97
+  },
+  "flags": [],
+  "requiresReview": false,
+  "modelConfidence": 0.95,
+  "readerConfidence": 0.92
+}

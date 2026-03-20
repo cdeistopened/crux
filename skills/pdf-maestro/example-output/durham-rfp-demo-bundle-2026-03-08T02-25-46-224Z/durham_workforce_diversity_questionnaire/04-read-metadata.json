@@ -1,0 +1,35 @@
+{
+  "documentHash": "ffdedd2e8ab33c752333a7f8b44909d7423c145737a16f338da4f9b3f6ea5e9f",
+  "mimeType": "application/pdf",
+  "fileName": "durham_workforce_diversity_questionnaire.pdf",
+  "sizeBytes": 294598,
+  "pageCount": 6,
+  "reader": {
+    "readerId": "google-native-pdf",
+    "readerLabel": "Google native PDF reader",
+    "tier": 1,
+    "model": "google/gemini-2.5-flash",
+    "strategy": "fallback",
+    "sourceReaderIds": [
+      "google-native-pdf"
+    ]
+  },
+  "preflight": {
+    "strategyUsed": "fallback",
+    "reason": "Local text layer looks strong enough to skip parallel OCR."
+  },
+  "attempts": [
+    {
+      "readerId": "google-native-pdf",
+      "readerLabel": "Google native PDF reader",
+      "durationMs": 18103,
+      "succeeded": true,
+      "confidence": 0.92
+    }
+  ],
+  "stageDurationsMs": {
+    "preflight": 0,
+    "read": 18103
+  },
+  "totalDurationMs": 18179
+}

@@ -1,0 +1,19 @@
+{
+  "skill_name": "pdf-form-filler",
+  "form": "1040",
+  "evals": [
+    {
+      "id": 1,
+      "name": "edge",
+      "prompt": "Fill out line 1f with \"hello\" as a test.",
+      "expected_fields": {},
+      "assertions": [
+        {
+          "text": "AI identifies the correct field for line 1f (not 1d or 1e)",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    }
+  ]
+}

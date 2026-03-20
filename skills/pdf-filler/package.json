@@ -1,0 +1,14 @@
+{
+  "name": "pdf-filler-skill",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verify": "bun run scripts/verify-field-map.ts --form=1040",
+    "verify:verbose": "bun run scripts/verify-field-map.ts --form=1040 --verbose",
+    "eval": "bun run scripts/eval-fill-accuracy.ts --form=1040 --scenario=basic",
+    "eval:list": "bun run scripts/eval-fill-accuracy.ts --form=1040 --list",
+    "diagnose": "bun run scripts/diagnose-field.ts",
+    "dump": "bun run scripts/dump-field-context.ts"
+  }
+}

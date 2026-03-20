@@ -1,0 +1,8 @@
+interface:
+  display_name: "PDF Maestro"
+  short_description: "Adaptive Gemini + Mistral PDF parser with confidence flags"
+  brand_color: "#2563EB"
+  default_prompt: "Use $pdf-maestro to OCR this PDF with the adaptive Gemini + Mistral path and return structured output with confidence flags."
+
+policy:
+  allow_implicit_invocation: true

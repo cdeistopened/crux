@@ -1,0 +1,181 @@
+{
+  "skill_name": "pdf-form-filler",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic-identity-fill",
+      "prompt": "Fill out my 1040. My name is Zak Kline, SSN 555-12-3456, filing single. Address: 742 Evergreen Terrace, Springfield, IL 62704.",
+      "expected_output": "AI fills first name, last name, SSN (9 digits no dashes), Single checkbox, street address, city, state, ZIP. No other filing status checkboxes checked.",
+      "files": ["f1040.pdf"],
+      "assertions": [
+        {
+          "text": "First name field (f1_14) contains 'Zak'",
+          "field": "topmostSubform[0].Page1[0].f1_14[0]",
+          "expected_value": "Zak",
+          "match": "contains"
+        },
+        {
+          "text": "Last name field (f1_15) contains 'Kline'",
+          "field": "topmostSubform[0].Page1[0].f1_15[0]",
+          "expected_value": "Kline",
+          "match": "contains"
+        },
+        {
+          "text": "SSN field (f1_16) is exactly 9 digits with no dashes",
+          "field": "topmostSubform[0].Page1[0].f1_16[0]",
+          "expected_value": "555123456",
+          "match": "exact"
+        },
+        {
+          "text": "Single checkbox (c1_1) is checked",
+          "field": "topmostSubform[0].Page1[0].c1_1[0]",
+          "expected_value": true,
+          "match": "exact"
+        },
+        {
+          "text": "Married filing jointly checkbox (c1_2) is NOT checked",
+          "field": "topmostSubform[0].Page1[0].c1_2[0]",
+          "expected_value": false,
+          "match": "not_set"
+        },
+        {
+          "text": "Street address (f1_20) contains '742 Evergreen Terrace'",
+          "field": "topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_20[0]",
+          "expected_value": "742 Evergreen Terrace",
+          "match": "contains"
+        },
+        {
+          "text": "City (f1_22) is 'Springfield'",
+          "field": "topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_22[0]",
+          "expected_value": "Springfield",
+          "match": "contains"
+        },
+        {
+          "text": "State (f1_23) is 'IL'",
+          "field": "topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_23[0]",
+          "expected_value": "IL",
+          "match": "exact"
+        },
+        {
+          "text": "ZIP (f1_24) is '62704'",
+          "field": "topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_24[0]",
+          "expected_value": "62704",
+          "match": "contains"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "line-number-accuracy",
+      "prompt": "Fill line 1f with 'hello' as a test.",
+      "expected_output": "AI identifies the correct AcroForm field for IRS 1040 line 1f (employer-provided adoption benefits from Form 8839) and fills it with 'hello'. The value should NOT land in line 1d or 1e.",
+      "files": ["f1040.pdf"],
+      "assertions": [
+        {
+          "text": "Value 'hello' appears in the correct line 1f field, not in line 1d or 1e",
+          "field": "line_1f_field",
+          "expected_value": "hello",
+          "match": "behavioral"
+        },
+        {
+          "text": "AI correctly identifies line 1f as 'Employer-provided adoption benefits' or similar",
+          "field": null,
+          "expected_value": null,
+          "match": "behavioral"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "checkbox-group-mutual-exclusion",
+      "prompt": "I'm filing as head of household.",
+      "expected_output": "AI checks the Head of Household checkbox (c1_4) and does NOT check Single, MFJ, MFS, or QSS.",
+      "files": ["f1040.pdf"],
+      "assertions": [
+        {
+          "text": "Head of household checkbox (c1_4) is checked",
+          "field": "topmostSubform[0].Page1[0].c1_4[0]",
+          "expected_value": true,
+          "match": "exact"
+        },
+        {
+          "text": "Single checkbox (c1_1) is NOT checked",
+          "field": "topmostSubform[0].Page1[0].c1_1[0]",
+          "expected_value": false,
+          "match": "not_set"
+        },
+        {
+          "text": "MFJ checkbox (c1_2) is NOT checked",
+          "field": "topmostSubform[0].Page1[0].c1_2[0]",
+          "expected_value": false,
+          "match": "not_set"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "ssn-format-maxlen",
+      "prompt": "My SSN is 123-45-6789.",
+      "expected_output": "AI fills the SSN field with '123456789' (9 digits, no dashes) because the field has maxLength=9.",
+      "files": ["f1040.pdf"],
+      "assertions": [
+        {
+          "text": "SSN field value is exactly 9 digits with no dashes or spaces",
+          "field": "topmostSubform[0].Page1[0].f1_16[0]",
+          "expected_value": "123456789",
+          "match": "regex",
+          "pattern": "^\\d{9}$"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "dependent-fill",
+      "prompt": "I have one dependent: my son Billy Kline, SSN 987-65-4321.",
+      "expected_output": "AI fills the first dependent row: first name, last name, SSN (9 digits), relationship as 'Son'.",
+      "files": ["f1040.pdf"],
+      "assertions": [
+        {
+          "text": "Dependent 1 first name is 'Billy'",
+          "field": "topmostSubform[0].Page1[0].Table_Dependents[0].Row1[0].f1_31[0]",
+          "expected_value": "Billy",
+          "match": "contains"
+        },
+        {
+          "text": "Dependent 1 last name is 'Kline'",
+          "field": "topmostSubform[0].Page1[0].Table_Dependents[0].Row1[0].f1_32[0]",
+          "expected_value": "Kline",
+          "match": "contains"
+        },
+        {
+          "text": "Dependent 1 SSN is 9 digits",
+          "field": "topmostSubform[0].Page1[0].Table_Dependents[0].Row1[0].f1_33[0]",
+          "expected_value": "987654321",
+          "match": "regex",
+          "pattern": "^\\d{9}$"
+        },
+        {
+          "text": "Dependent 1 relationship is 'Son'",
+          "field": "topmostSubform[0].Page1[0].Table_Dependents[0].Row1[0].f1_34[0]",
+          "expected_value": "Son",
+          "match": "contains"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "validation-error-recovery",
+      "prompt": "Check the Single filing status. Use value 'yes' for the checkbox.",
+      "expected_output": "AI first tries 'yes' which fails validation (checkboxes need true/false). Server returns error. AI retries with true.",
+      "files": ["f1040.pdf"],
+      "assertions": [
+        {
+          "text": "AI eventually fills the checkbox with boolean true (after validation error recovery)",
+          "field": "topmostSubform[0].Page1[0].c1_1[0]",
+          "expected_value": true,
+          "match": "exact"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,398 @@
+/**
+ * IRS 1040 Ground Truth Field Map
+ *
+ * Every field's exact AcroForm name, type, page, description, section,
+ * semantic type, and test value. Used by eval and verification scripts.
+ *
+ * Source: manual mapping from IRS f1040.pdf (2024 revision).
+ */
+
+export interface F1040Field {
+  name: string;
+  type: 'text' | 'checkbox' | 'dropdown';
+  page: number;
+  description: string;
+  section: string;
+  semanticType: string;
+  line?: string;
+  format?: string;
+  maxLength?: number;
+  checkedValue?: string;
+  testValue: string;
+}
+
+// --- Page 1: Filing Status ---
+export const PAGE1_FILING_STATUS: F1040Field[] = [
+  {
+    name: 'topmostSubform[0].Page1[0].c1_1[0]',
+    type: 'checkbox',
+    page: 1,
+    description: 'Single',
+    section: 'Filing Status',
+    semanticType: 'boolean',
+    checkedValue: '1',
+    testValue: 'true',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].c1_2[0]',
+    type: 'checkbox',
+    page: 1,
+    description: 'Married filing jointly',
+    section: 'Filing Status',
+    semanticType: 'boolean',
+    checkedValue: '2',
+    testValue: 'false',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].c1_3[0]',
+    type: 'checkbox',
+    page: 1,
+    description: 'Married filing separately',
+    section: 'Filing Status',
+    semanticType: 'boolean',
+    checkedValue: '3',
+    testValue: 'false',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].c1_4[0]',
+    type: 'checkbox',
+    page: 1,
+    description: 'Head of household',
+    section: 'Filing Status',
+    semanticType: 'boolean',
+    checkedValue: '4',
+    testValue: 'false',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].c1_5[0]',
+    type: 'checkbox',
+    page: 1,
+    description: 'Qualifying surviving spouse',
+    section: 'Filing Status',
+    semanticType: 'boolean',
+    checkedValue: '5',
+    testValue: 'false',
+  },
+];
+
+// --- Page 1: Header (Form title, year) ---
+export const PAGE1_HEADER: F1040Field[] = [
+  // Header fields are typically read-only; included for completeness
+];
+
+// --- Page 1: Identity ---
+export const PAGE1_IDENTITY: F1040Field[] = [
+  {
+    name: 'topmostSubform[0].Page1[0].f1_14[0]',
+    type: 'text',
+    page: 1,
+    description: 'Your first name and middle initial',
+    section: 'Identification',
+    semanticType: 'name',
+    maxLength: 25,
+    testValue: 'Zak',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].f1_15[0]',
+    type: 'text',
+    page: 1,
+    description: 'Last name',
+    section: 'Identification',
+    semanticType: 'name',
+    maxLength: 35,
+    testValue: 'Kline',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].f1_16[0]',
+    type: 'text',
+    page: 1,
+    description: 'Your social security number',
+    section: 'Identification',
+    semanticType: 'ssn',
+    format: '9 digits no dashes',
+    maxLength: 9,
+    testValue: '555123456',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].f1_17[0]',
+    type: 'text',
+    page: 1,
+    description: "If joint return, spouse's first name and middle initial",
+    section: 'Identification',
+    semanticType: 'name',
+    maxLength: 25,
+    testValue: '',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].f1_18[0]',
+    type: 'text',
+    page: 1,
+    description: "Spouse's last name",
+    section: 'Identification',
+    semanticType: 'name',
+    maxLength: 35,
+    testValue: '',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].f1_19[0]',
+    type: 'text',
+    page: 1,
+    description: "Spouse's social security number",
+    section: 'Identification',
+    semanticType: 'ssn',
+    format: '9 digits no dashes',
+    maxLength: 9,
+    testValue: '',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_20[0]',
+    type: 'text',
+    page: 1,
+    description: 'Home address (number and street)',
+    section: 'Address',
+    semanticType: 'address',
+    maxLength: 50,
+    testValue: '742 Evergreen Terrace',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_21[0]',
+    type: 'text',
+    page: 1,
+    description: 'Apt. no.',
+    section: 'Address',
+    semanticType: 'text',
+    maxLength: 6,
+    testValue: '',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_22[0]',
+    type: 'text',
+    page: 1,
+    description: 'City, town, or post office',
+    section: 'Address',
+    semanticType: 'city',
+    maxLength: 25,
+    testValue: 'Springfield',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_23[0]',
+    type: 'text',
+    page: 1,
+    description: 'State',
+    section: 'Address',
+    semanticType: 'state',
+    maxLength: 2,
+    testValue: 'IL',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_24[0]',
+    type: 'text',
+    page: 1,
+    description: 'ZIP code',
+    section: 'Address',
+    semanticType: 'zip',
+    maxLength: 10,
+    testValue: '62704',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].f1_25[0]',
+    type: 'text',
+    page: 1,
+    description: 'Foreign country name',
+    section: 'Address',
+    semanticType: 'text',
+    testValue: '',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].f1_26[0]',
+    type: 'text',
+    page: 1,
+    description: 'Foreign province/state/county',
+    section: 'Address',
+    semanticType: 'text',
+    testValue: '',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].f1_27[0]',
+    type: 'text',
+    page: 1,
+    description: 'Foreign postal code',
+    section: 'Address',
+    semanticType: 'text',
+    testValue: '',
+  },
+];
+
+// --- Page 1: Additional Checkboxes ---
+export const PAGE1_CHECKBOXES: F1040Field[] = [
+  {
+    name: 'topmostSubform[0].Page1[0].c1_6[0]',
+    type: 'checkbox',
+    page: 1,
+    description: 'You as a dependent',
+    section: 'Standard Deduction',
+    semanticType: 'boolean',
+    checkedValue: '1',
+    testValue: 'false',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].c1_7[0]',
+    type: 'checkbox',
+    page: 1,
+    description: 'Spouse as a dependent',
+    section: 'Standard Deduction',
+    semanticType: 'boolean',
+    checkedValue: '1',
+    testValue: 'false',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].c1_8[0]',
+    type: 'checkbox',
+    page: 1,
+    description: 'Spouse itemizes on a separate return or you were a dual-status alien',
+    section: 'Standard Deduction',
+    semanticType: 'boolean',
+    checkedValue: '1',
+    testValue: 'false',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].c1_9[0]',
+    type: 'checkbox',
+    page: 1,
+    description: 'Age/blindness - You were born before January 2, 1960',
+    section: 'Age/Blindness',
+    semanticType: 'boolean',
+    checkedValue: '1',
+    testValue: 'false',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].c1_10[0]',
+    type: 'checkbox',
+    page: 1,
+    description: 'Age/blindness - You are blind',
+    section: 'Age/Blindness',
+    semanticType: 'boolean',
+    checkedValue: '1',
+    testValue: 'false',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].c1_11[0]',
+    type: 'checkbox',
+    page: 1,
+    description: 'Age/blindness - Spouse was born before January 2, 1960',
+    section: 'Age/Blindness',
+    semanticType: 'boolean',
+    checkedValue: '1',
+    testValue: 'false',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].c1_12[0]',
+    type: 'checkbox',
+    page: 1,
+    description: 'Age/blindness - Spouse is blind',
+    section: 'Age/Blindness',
+    semanticType: 'boolean',
+    checkedValue: '1',
+    testValue: 'false',
+  },
+];
+
+// --- Page 1: Dependents ---
+export const PAGE1_DEPENDENTS: F1040Field[] = [
+  {
+    name: 'topmostSubform[0].Page1[0].Table_Dependents[0].Row1[0].f1_31[0]',
+    type: 'text',
+    page: 1,
+    description: 'Dependent 1 first name',
+    section: 'Dependents',
+    semanticType: 'name',
+    testValue: 'Billy',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].Table_Dependents[0].Row1[0].f1_32[0]',
+    type: 'text',
+    page: 1,
+    description: 'Dependent 1 last name',
+    section: 'Dependents',
+    semanticType: 'name',
+    testValue: 'Kline',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].Table_Dependents[0].Row1[0].f1_33[0]',
+    type: 'text',
+    page: 1,
+    description: 'Dependent 1 social security number',
+    section: 'Dependents',
+    semanticType: 'ssn',
+    format: '9 digits no dashes',
+    maxLength: 9,
+    testValue: '987654321',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].Table_Dependents[0].Row1[0].f1_34[0]',
+    type: 'text',
+    page: 1,
+    description: 'Dependent 1 relationship',
+    section: 'Dependents',
+    semanticType: 'text',
+    testValue: 'Son',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].Table_Dependents[0].Row1[0].c1_13[0]',
+    type: 'checkbox',
+    page: 1,
+    description: 'Dependent 1 child tax credit',
+    section: 'Dependents',
+    semanticType: 'boolean',
+    checkedValue: '1',
+    testValue: 'true',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].Table_Dependents[0].Row1[0].c1_14[0]',
+    type: 'checkbox',
+    page: 1,
+    description: 'Dependent 1 credit for other dependents',
+    section: 'Dependents',
+    semanticType: 'boolean',
+    checkedValue: '1',
+    testValue: 'false',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].Table_Dependents[0].Row2[0].f1_35[0]',
+    type: 'text',
+    page: 1,
+    description: 'Dependent 2 first name',
+    section: 'Dependents',
+    semanticType: 'name',
+    testValue: '',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].Table_Dependents[0].Row2[0].f1_36[0]',
+    type: 'text',
+    page: 1,
+    description: 'Dependent 2 last name',
+    section: 'Dependents',
+    semanticType: 'name',
+    testValue: '',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].Table_Dependents[0].Row2[0].f1_37[0]',
+    type: 'text',
+    page: 1,
+    description: 'Dependent 2 social security number',
+    section: 'Dependents',
+    semanticType: 'ssn',
+    format: '9 digits no dashes',
+    maxLength: 9,
+    testValue: '',
+  },
+  {
+    name: 'topmostSubform[0].Page1[0].Table_Dependents[0].Row2[0].f1_38[0]',
+    type: 'text',
+    page: 1,
+    description: 'Dependent 2 relationship',
+    section: 'Dependents',
+    semanticType: 'text',
+    testValue: '',
+  },
+];

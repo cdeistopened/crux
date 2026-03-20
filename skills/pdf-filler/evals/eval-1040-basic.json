@@ -1,0 +1,63 @@
+{
+  "skill_name": "pdf-form-filler",
+  "form": "1040",
+  "evals": [
+    {
+      "id": 1,
+      "name": "basic",
+      "prompt": "Fill out my 1040. My name is Zak Kline, SSN 555-12-3456, filing single. Address: 742 Evergreen Terrace, Springfield, IL 62704.",
+      "expected_fields": {
+        "topmostSubform[0].Page1[0].f1_14[0]": "Zak",
+        "topmostSubform[0].Page1[0].f1_15[0]": "Kline",
+        "topmostSubform[0].Page1[0].f1_16[0]": "555123456",
+        "topmostSubform[0].Page1[0].c1_1[0]": true,
+        "topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_20[0]": "742 Evergreen Terrace",
+        "topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_22[0]": "Springfield",
+        "topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_23[0]": "IL",
+        "topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_24[0]": "62704"
+      },
+      "assertions": [
+        {
+          "text": "First name field contains \"Zak\"",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Last name field contains \"Kline\"",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "SSN is 9 digits with no dashes",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "Single filing status is checked (true)",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "No other filing status checkboxes are checked",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "City is Springfield",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "State is IL (2 letters)",
+          "passed": null,
+          "evidence": ""
+        },
+        {
+          "text": "ZIP code is 62704",
+          "passed": null,
+          "evidence": ""
+        }
+      ]
+    }
+  ]
+}

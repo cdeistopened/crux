@@ -1,0 +1,12 @@
+{
+  "documentType": "form",
+  "confidence": 0.98,
+  "rationale": "The document is explicitly titled 'PROFESSIONAL SERVICES FORMS' and contains detailed instructions for completing several specific forms related to the City of Durham's Equal Business Opportunity Program. It then presents the actual blank templates for these forms, complete with fillable fields (e.g., 'Name of Prime:', 'Signature of Authorized Officer'). Its primary purpose is to provide and guide the completion of these standardized forms.",
+  "signals": [
+    "Document title: 'PROFESSIONAL SERVICES FORMS'",
+    "Multiple sections titled 'FORM INSTRUCTIONS' for distinct forms",
+    "Presentation of blank, fillable templates for various forms (e.g., 'Underutilized Business Participation documentation', 'Intent to Perform as Sub-consultant/Subcontractor')",
+    "Instructions like 'Click on the text fields to enter...' indicating interactive/fillable fields",
+    "The content describes the purpose and usage of these forms within a contracting process"
+  ]
+}

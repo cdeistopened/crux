@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crux — Content Triage</title>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>
+:root {
+  --bg: #FFFCF0;
+  --surface: #F2F0E5;
+  --border: #E6E4D9;
+  --text: #100F0F;
+  --text-muted: #6F6E69;
+  --accent: #DA702C;
+  --accent-light: #FDF0E2;
+  --star: #D0A215;
+  --dismiss: #A19F96;
+  --new: #4385BE;
+  --green: #879A39;
+  --red: #D14D41;
+  --purple: #8B7EC8;
+  --cyan: #3AA99F;
+  --radius: 6px;
+  --shadow: 0 1px 2px rgba(16,15,15,0.04);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ── Layout: sidebar always visible ── */
+.app { display: flex; height: 100vh; overflow: hidden; }
+
+/* ── Sidebar (Feed Directory) ── */
+.sidebar {
+  width: 220px;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.sidebar-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.sidebar-footer {
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+  color: var(--accent);
+}
+
+.logo-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.sidebar h3 {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin: 16px 0 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text);
+  transition: background 0.15s;
+  gap: 6px;
+}
+
+.nav-item:hover { background: var(--bg); }
+.nav-item.active { background: var(--accent-light); color: var(--accent); font-weight: 600; }
+
+.nav-item .count {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg);
+  padding: 1px 6px;
+  border-radius: 10px;
+  min-width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.nav-item.active .count { background: white; color: var(--accent); }
+
+/* Feed items in sidebar */
+.feed-group summary {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin: 12px 0 4px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  user-select: none;
+}
+
+.feed-group summary::before {
+  content: '\25B8';
+  font-size: 9px;
+  transition: transform 0.15s;
+}
+
+.feed-group[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.feed-group summary .stream-count {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+.feed-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text);
+  transition: background 0.15s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.feed-item:hover { background: var(--bg); }
+.feed-item.active { background: var(--accent-light); color: var(--accent); font-weight: 600; }
+
+.feed-item .feed-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.health-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.health-dot.green { background: var(--green); }
+.health-dot.gray { background: #C6C4BD; }
+.health-dot.red { background: var(--red); }
+
+/* ── Main area ── */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Header ── */
+.header {
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg);
+  flex-shrink: 0;
+}
+
+.source-group {
+  display: flex;
+  gap: 2px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 2px;
+}
+
+.toolbar-btn {
+  padding: 5px 10px;
+  border: none;
+  background: transparent;
+  border-radius: calc(var(--radius) - 2px);
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.toolbar-btn:hover { background: var(--border); color: var(--text); }
+.toolbar-btn:disabled { opacity: 0.5; cursor: default; }
+.toolbar-btn.primary { background: var(--accent); color: white; }
+.toolbar-btn.primary:hover { background: #BC5215; }
+.toolbar-btn.success { background: var(--green); color: white; }
+.toolbar-btn.success:hover { background: #66800B; }
+
+.search-input {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: white;
+  font-size: 13px;
+  flex: 1;
+  max-width: 320px;
+  outline: none;
+}
+
+.search-input:focus { border-color: var(--accent); }
+
+.header-right {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* ── Item list ── */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.list-header {
+  padding: 8px 20px;
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.item-list { display: flex; flex-direction: column; }
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background 0.1s;
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid transparent;
+  position: relative;
+}
+
+.item:hover { background: var(--surface); }
+.item.focused { background: var(--accent-light); }
+.item.starred-item { border-left-color: var(--star); }
+.item.dismissed-item { opacity: 0.45; }
+
+.item-body { flex: 1; min-width: 0; }
+
+.item-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.item-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.item-snippet {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.stream-badge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stream-ai { background: #F0EAF8; color: #5E409D; }
+.stream-tech { background: #E5F0F8; color: #205EA6; }
+.stream-marketing { background: #EEF3E2; color: #66800B; }
+.stream-charlie { background: #FDF5E0; color: #AD8301; }
+.stream-newsletters { background: #FCE8F0; color: #A02F6F; }
+.stream-x-bookmarks { background: #282726; color: #FFFCF0; }
+.stream-uncategorized { background: var(--surface); color: var(--text-muted); }
+
+.item-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.item:hover .item-actions { opacity: 1; }
+
+.action-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.1s;
+}
+
+.action-btn:hover { border-color: var(--accent); }
+.action-btn.star-btn:hover { background: #fff8e1; border-color: var(--star); }
+.action-btn.dismiss-btn:hover { background: #f5f5f5; }
+.action-btn.open-btn:hover { background: var(--accent-light); border-color: var(--accent); }
+
+/* ── Reader (replaces content area, sidebar stays) ── */
+.reader-view {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.reader-view.open { display: flex; }
+
+/* Reader toolbar — replaces header when in reader mode */
+.reader-toolbar {
+  padding: 8px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  flex-shrink: 0;
+}
+
+.reader-toolbar .back-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  transition: all 0.15s;
+}
+
+.reader-toolbar .back-btn:hover { border-color: var(--accent); color: var(--text); }
+
+.reader-toolbar .action-group {
+  display: flex;
+  gap: 2px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 2px;
+}
+
+.reader-toolbar .action-group .toolbar-btn.active { color: var(--star); font-weight: 700; }
+
+.reader-toolbar .nav-group {
+  display: flex;
+  gap: 2px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 2px;
+}
+
+.reader-toolbar .reader-pos {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+/* Reader content scroll area */
+.reader-scroll {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  padding: 32px 20px 80px;
+}
+
+.reader-inner {
+  max-width: 680px;
+  width: 100%;
+}
+
+.reader-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+/* Rich metadata card */
+.reader-meta-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+}
+
+.meta-item .meta-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.meta-item .meta-value {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.meta-item a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.meta-item a:hover { text-decoration: underline; }
+
+.summary-card {
+  background: var(--accent-light);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.65;
+  display: none;
+}
+
+.summary-card.visible { display: block; }
+
+.notes-section {
+  margin-bottom: 20px;
+}
+
+.notes-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-muted);
+  transition: all 0.15s;
+  width: 100%;
+  text-align: left;
+}
+
+.notes-toggle:hover { background: var(--bg); color: var(--text); }
+
+.notes-toggle .chevron {
+  font-size: 10px;
+  transition: transform 0.15s;
+}
+
+.notes-toggle.expanded .chevron { transform: rotate(90deg); }
+
+.notes-textarea {
+  display: none;
+  width: 100%;
+  min-height: 80px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+  background: #fffef5;
+  outline: none;
+}
+
+.notes-textarea:focus { border-color: var(--accent); }
+.notes-textarea.visible { display: block; }
+
+.reader-body {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.reader-body h1 { font-size: 24px; margin: 28px 0 12px; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; }
+.reader-body h2 { font-size: 20px; margin: 24px 0 10px; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; }
+.reader-body h3 { font-size: 17px; margin: 20px 0 8px; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; }
+.reader-body p { margin-bottom: 16px; }
+.reader-body a { color: var(--accent); text-decoration: none; }
+.reader-body a:hover { text-decoration: underline; }
+.reader-body blockquote { border-left: 3px solid var(--accent); padding-left: 16px; color: var(--text-muted); margin: 16px 0; font-style: italic; }
+.reader-body pre { background: var(--surface); padding: 14px; border-radius: var(--radius); overflow-x: auto; font-size: 13px; font-family: 'SF Mono', Menlo, monospace; margin-bottom: 16px; }
+.reader-body code { background: var(--surface); padding: 2px 5px; border-radius: 3px; font-size: 14px; font-family: 'SF Mono', Menlo, monospace; }
+.reader-body pre code { background: none; padding: 0; }
+.reader-body ul, .reader-body ol { padding-left: 28px; margin-bottom: 16px; }
+.reader-body li { margin-bottom: 6px; }
+.reader-body img { max-width: 100%; border-radius: var(--radius); margin: 16px 0; }
+.reader-body hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+.reader-body table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 14px; font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; }
+.reader-body th, .reader-body td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+.reader-body th { background: var(--surface); font-weight: 600; }
+
+/* ── Digest view ── */
+.digest-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 20px;
+  box-shadow: var(--shadow);
+  max-width: 720px;
+}
+
+.digest-card h2 { font-size: 16px; margin-bottom: 4px; }
+.digest-card .date { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
+.digest-body { font-size: 14px; line-height: 1.7; }
+.digest-body h3 { font-size: 14px; font-weight: 700; margin: 16px 0 8px; }
+.digest-body ul { padding-left: 20px; }
+.digest-body li { margin-bottom: 6px; }
+.digest-body strong { color: var(--text); }
+.digest-body a { color: var(--accent); text-decoration: none; }
+.digest-body a:hover { text-decoration: underline; }
+.digest-body hr { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+/* ── Empty state ── */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state h3 { font-size: 16px; margin-bottom: 8px; color: var(--text); }
+
+/* ── Pagination ── */
+.pagination {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.page-btn {
+  border: 1px solid var(--border);
+  background: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.page-btn:hover { background: var(--surface); }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar: Feed Directory — always visible -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-scroll">
+      <div class="logo">Crux</div>
+      <div class="logo-sub">Content Triage</div>
+
+      <h3>Views</h3>
+      <div class="nav-item active" data-view="inbox" onclick="setView('inbox')">
+        <span>Inbox</span>
+        <span class="count" id="count-new">--</span>
+      </div>
+      <div class="nav-item" data-view="starred" onclick="setView('starred')">
+        <span>Starred</span>
+        <span class="count" id="count-starred">--</span>
+      </div>
+      <div class="nav-item" data-view="library" onclick="setView('library')">
+        <span>Library</span>
+        <span class="count" id="count-library">--</span>
+      </div>
+      <div class="nav-item" data-view="digest" onclick="setView('digest')">
+        <span>Daily Brief</span>
+      </div>
+
+      <div id="feed-directory"></div>
+    </div>
+      <!-- Feed management -->
+      <h3>Manage</h3>
+      <div style="padding:0 2px">
+        <div style="display:flex;gap:4px;margin-bottom:6px">
+          <input type="text" id="add-feed-input" placeholder="Feed URL..." style="flex:1;padding:4px 8px;border:1px solid var(--border);border-radius:var(--radius);font-size:12px;background:white;outline:none">
+          <button class="toolbar-btn" onclick="addFeedFromInput()" style="padding:4px 8px;font-size:11px">Add</button>
+        </div>
+        <label class="toolbar-btn" style="display:block;text-align:center;font-size:11px;cursor:pointer;padding:4px">
+          Import OPML
+          <input type="file" accept=".opml,.xml" onchange="importOPMLFile(event)" style="display:none">
+        </label>
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <div id="footer-info">-- feeds</div>
+    </div>
+  </nav>
+
+  <!-- Main: switches between list view and reader view -->
+  <div class="main">
+    <!-- List view (header + content) -->
+    <div id="list-view" style="display:flex;flex-direction:column;flex:1;overflow:hidden">
+      <div class="header">
+        <div class="source-group">
+          <button class="toolbar-btn" onclick="runFetch(this)" title="Fetch RSS feeds">Fetch</button>
+          <button class="toolbar-btn" id="poll-btn" onclick="pollNewsletters()" title="Pull newsletters from Gmail">Mail</button>
+          <button class="toolbar-btn" id="bookmarks-btn" onclick="pullBookmarks()" title="Pull X bookmarks">Bookmarks</button>
+        </div>
+        <input type="text" class="search-input" placeholder="Search items..." id="search-input">
+        <div class="header-right">
+          <button class="toolbar-btn primary" id="triage-btn" onclick="runTriage()" title="AI triage">Triage</button>
+          <button class="toolbar-btn success" id="draft-btn" onclick="generateDraft()" title="Draft newsletter from starred items" style="display:none">Draft</button>
+        </div>
+      </div>
+      <div class="content" id="content-area"></div>
+    </div>
+
+    <!-- Reader view (toolbar + article) — replaces list view -->
+    <div class="reader-view" id="reader-view">
+      <div class="reader-toolbar">
+        <button class="back-btn" onclick="closeReader()"><span>\u2190</span> Back</button>
+        <div class="action-group">
+          <button class="toolbar-btn" id="reader-star-btn" onclick="readerStar()" title="Star">\u2605 Star</button>
+          <button class="toolbar-btn" id="reader-dismiss-btn" onclick="readerDismiss()" title="Dismiss">\u2715 Dismiss</button>
+          <button class="toolbar-btn" id="reader-tldr-btn" onclick="summarizeArticle()" title="AI Summary">TL;DR</button>
+          <button class="toolbar-btn" onclick="openExternal()" title="Open in browser">\u2197 Open</button>
+        </div>
+        <div class="nav-group">
+          <button class="toolbar-btn" onclick="readerPrev()" title="Previous item">\u2190 Prev</button>
+          <button class="toolbar-btn" onclick="readerNext()" title="Next item">Next \u2192</button>
+        </div>
+        <span class="reader-pos" id="reader-pos"></span>
+      </div>
+      <div class="reader-scroll">
+        <div class="reader-inner">
+          <h1 class="reader-title" id="reader-title"></h1>
+          <div class="reader-meta-card" id="reader-meta"></div>
+          <div class="summary-card" id="reader-summary"></div>
+          <div class="notes-section">
+            <button class="notes-toggle" id="notes-toggle" onclick="toggleNotes()">
+              <span class="chevron">\u25B8</span> Notes
+            </button>
+            <textarea class="notes-textarea" id="notes-input" placeholder="Your notes on this article... (saved automatically)"></textarea>
+          </div>
+          <div class="reader-body" id="reader-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── State ──
+var items = [];
+var stats = {};
+var digests = [];
+var outputFiles = [];
+var feeds = [];
+var annotations = {};
+var capabilities = { ai: false, gmail: false, x_bookmarks: false, newsletter: false, configured: false };
+var currentView = 'inbox';
+var currentStream = null;
+var currentFeedUrl = null;
+var searchQuery = '';
+var currentMode = 'triage'; // 'triage' | 'reader'
+var focusedIndex = -1;
+var readerItemIndex = -1;
+var readerUrl = null;
+var lastScrapedMarkdown = '';
+var lastScrapedTitle = '';
+var PAGE_SIZE = 100;
+var currentPage = 0;
+
+// ── Init ──
+marked.setOptions({ breaks: true });
+loadCapabilities();
+loadAll();
+fetch('/api/annotations').then(function(r) { return r.json(); }).then(function(d) { annotations = d; });
+
+async function loadCapabilities() {
+  try {
+    var res = await fetch('/api/capabilities');
+    capabilities = await res.json();
+    applyCapabilities();
+  } catch (e) {}
+}
+
+function applyCapabilities() {
+  var triageBtn = document.getElementById('triage-btn');
+  var pollBtn = document.getElementById('poll-btn');
+  var bookmarksBtn = document.getElementById('bookmarks-btn');
+  var draftBtn = document.getElementById('draft-btn');
+  var tldrBtn = document.getElementById('reader-tldr-btn');
+
+  if (!capabilities.ai && triageBtn) triageBtn.style.display = 'none';
+  if (!capabilities.gmail && pollBtn) pollBtn.style.display = 'none';
+  if (!capabilities.x_bookmarks && bookmarksBtn) bookmarksBtn.style.display = 'none';
+  if (!capabilities.ai && tldrBtn) tldrBtn.style.display = 'none';
+
+  // Show setup banner if not configured
+  if (!capabilities.configured) {
+    var banner = document.createElement('div');
+    banner.style.cssText = 'padding:10px 20px;background:var(--accent-light);border-bottom:1px solid var(--accent);font-size:13px;text-align:center';
+    banner.innerHTML = 'Run <code style="background:white;padding:2px 6px;border-radius:3px">crux setup</code> to configure your interests and enable AI features.';
+    document.querySelector('.main').prepend(banner);
+  }
+}
+
+async function loadAll() {
+  await Promise.all([loadItems(), loadStats(), loadDigests(), loadOutput(), loadFeeds()]);
+  render();
+}
+
+async function loadItems() {
+  var res = await fetch('/api/items');
+  var data = await res.json();
+  items = data.items;
+  window._lastRun = data.lastRun;
+  window._totalItems = data.total;
+}
+
+async function loadStats() {
+  var res = await fetch('/api/stats');
+  stats = await res.json();
+}
+
+async function loadDigests() {
+  var res = await fetch('/api/digests');
+  digests = await res.json();
+}
+
+async function loadOutput() {
+  var res = await fetch('/api/output');
+  outputFiles = await res.json();
+}
+
+async function loadFeeds() {
+  try {
+    var res = await fetch('/api/feeds');
+    feeds = await res.json();
+  } catch (e) {
+    feeds = [];
+  }
+}
+
+// ── Render ──
+function render() {
+  renderNav();
+  renderHeaderButtons();
+  if (currentMode === 'triage') {
+    renderContent();
+  }
+}
+
+function renderNav() {
+  var newCount = items.filter(function(i) { return i.status === 'new'; }).length;
+  var starCount = items.filter(function(i) { return i.status === 'starred'; }).length;
+  document.getElementById('count-new').textContent = newCount;
+  document.getElementById('count-starred').textContent = starCount;
+  document.getElementById('count-library').textContent = outputFiles.length;
+
+  document.querySelectorAll('[data-view]').forEach(function(el) {
+    el.classList.toggle('active', el.dataset.view === currentView);
+  });
+
+  renderFeedDirectory();
+
+  var footerParts = [];
+  footerParts.push(feeds.length + ' feeds');
+  if (window._lastRun) {
+    footerParts.push('last run ' + timeAgo(window._lastRun));
+  }
+  document.getElementById('footer-info').textContent = footerParts.join(' \u00b7 ');
+}
+
+function renderFeedDirectory() {
+  var dir = document.getElementById('feed-directory');
+
+  if (!feeds || feeds.length === 0) {
+    dir.innerHTML = '';
+    return;
+  }
+
+  var groups = {};
+  feeds.forEach(function(f) {
+    var stream = f.stream || 'uncategorized';
+    if (!groups[stream]) groups[stream] = [];
+    groups[stream].push(f);
+  });
+
+  var sourceLastSeen = {};
+  var now = Date.now();
+  var threeDays = 3 * 24 * 60 * 60 * 1000;
+  items.forEach(function(item) {
+    var src = item.source;
+    var itemDate = item.pubDate ? new Date(item.pubDate).getTime() : (item.firstSeen ? new Date(item.firstSeen).getTime() : 0);
+    if (!sourceLastSeen[src] || itemDate > sourceLastSeen[src]) {
+      sourceLastSeen[src] = itemDate;
+    }
+  });
+
+  var html = '';
+  var streamOrder = ['ai', 'tech', 'marketing', 'charlie', 'newsletters', 'x-bookmarks', 'uncategorized'];
+  Object.keys(groups).forEach(function(s) {
+    if (streamOrder.indexOf(s) === -1) streamOrder.push(s);
+  });
+
+  streamOrder.forEach(function(stream) {
+    var feedList = groups[stream];
+    if (!feedList) return;
+
+    html += '<details class="feed-group"' + (currentStream === stream ? ' open' : '') + '>';
+    html += '<summary>' + esc(stream) + '<span class="stream-count">' + feedList.length + '</span></summary>';
+
+    feedList.sort(function(a, b) { return (a.name || '').localeCompare(b.name || ''); });
+    feedList.forEach(function(f) {
+      var feedName = f.name || f.url;
+      var lastSeen = sourceLastSeen[feedName] || 0;
+      var healthClass = 'red';
+      if (lastSeen > 0) {
+        healthClass = (now - lastSeen < threeDays) ? 'green' : 'gray';
+      }
+      var isActive = currentFeedUrl === f.url;
+      html += '<div class="feed-item' + (isActive ? ' active' : '') + '" onclick="filterFeed(\'' + esc(f.url) + '\',\'' + esc(feedName) + '\')">';
+      html += '<span class="health-dot ' + healthClass + '"></span>';
+      html += '<span class="feed-name">' + esc(feedName) + '</span>';
+      html += '</div>';
+    });
+
+    html += '</details>';
+  });
+
+  dir.innerHTML = html;
+}
+
+function renderHeaderButtons() {
+  var triageBtn = document.getElementById('triage-btn');
+  var draftBtn = document.getElementById('draft-btn');
+
+  if (currentView === 'inbox') {
+    triageBtn.style.display = '';
+    draftBtn.style.display = 'none';
+  } else if (currentView === 'starred') {
+    triageBtn.style.display = 'none';
+    draftBtn.style.display = '';
+  } else {
+    triageBtn.style.display = 'none';
+    draftBtn.style.display = 'none';
+  }
+}
+
+function renderContent() {
+  var area = document.getElementById('content-area');
+
+  if (currentView === 'digest') {
+    renderDigest(area);
+    return;
+  }
+
+  if (currentView === 'library') {
+    renderLibrary(area);
+    return;
+  }
+
+  var filtered = getFilteredItems();
+
+  if (filtered.length === 0) {
+    var msg = currentView === 'inbox'
+      ? '<h3>All caught up</h3><p>No new items to triage. Run fetch to check feeds.</p>'
+      : '<h3>Nothing here</h3><p>Star items from the inbox to see them here.</p>';
+    area.innerHTML = '<div class="empty-state">' + msg + '</div>';
+    return;
+  }
+
+  var start = currentPage * PAGE_SIZE;
+  var pageItems = filtered.slice(start, start + PAGE_SIZE);
+  var totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+
+  var html = '<div class="list-header"><span>' + filtered.length + ' items' +
+    (totalPages > 1 ? ' \u2014 page ' + (currentPage + 1) + '/' + totalPages : '') +
+    '</span>';
+  if (totalPages > 1) {
+    html += '<div class="pagination">';
+    if (currentPage > 0) html += '<button class="page-btn" onclick="changePage(-1)">\u2190 Prev</button>';
+    if (currentPage < totalPages - 1) html += '<button class="page-btn" onclick="changePage(1)">Next \u2192</button>';
+    html += '</div>';
+  }
+  html += '</div>';
+
+  html += '<div class="item-list" id="item-list">';
+  for (var idx = 0; idx < pageItems.length; idx++) {
+    var item = pageItems[idx];
+    var globalIdx = start + idx;
+    var streamClass = 'stream-' + (item.stream || 'uncategorized');
+    var statusClass = item.status === 'starred' ? 'starred-item' : item.status === 'dismissed' ? 'dismissed-item' : '';
+    var focusClass = globalIdx === focusedIndex ? 'focused' : '';
+    var encodedUrl = encodeURIComponent(item.url);
+
+    html += '<div class="item ' + statusClass + ' ' + focusClass + '" data-idx="' + globalIdx + '" data-url="' + encodedUrl + '">' +
+      '<div class="item-body" data-action="open" data-item="' + encodedUrl + '">' +
+        '<div class="item-title">' + esc(item.title) + '</div>' +
+        '<div class="item-meta">' +
+          '<span class="stream-badge ' + streamClass + '">' + esc(item.stream || '?') + '</span>' +
+          '<span>' + esc(item.source) + '</span>' +
+          '<span>' + formatPubDate(item.pubDate || item.firstSeen || '') + '</span>' +
+        '</div>' +
+        (item.snippet ? '<div class="item-snippet">' + esc(item.snippet) + '</div>' : '') +
+      '</div>' +
+      '<div class="item-actions">' +
+        (item.status !== 'starred' ? '<button class="action-btn star-btn" data-action="star" data-item="' + encodedUrl + '" title="Star">\u2605</button>' : '') +
+        (item.status !== 'dismissed' ? '<button class="action-btn dismiss-btn" data-action="dismiss" data-item="' + encodedUrl + '" title="Dismiss">\u2715</button>' : '') +
+        '<button class="action-btn open-btn" data-action="external" data-item="' + encodedUrl + '" title="Open">\u2197</button>' +
+      '</div>' +
+    '</div>';
+  }
+  html += '</div>';
+  area.innerHTML = html;
+}
+
+function getFilteredItems() {
+  return items.filter(function(i) {
+    if (currentView === 'inbox' && i.status !== 'new') return false;
+    if (currentView === 'starred' && i.status !== 'starred') return false;
+    if (currentStream && i.stream !== currentStream) return false;
+    if (currentFeedUrl) {
+      var matchedFeed = feeds.find(function(f) { return f.url === currentFeedUrl; });
+      if (matchedFeed) {
+        var feedName = matchedFeed.name || matchedFeed.url;
+        if (i.source !== feedName) return false;
+      }
+    }
+    if (searchQuery) {
+      var q = searchQuery.toLowerCase();
+      return (i.title || '').toLowerCase().includes(q) || (i.source || '').toLowerCase().includes(q) || (i.snippet || '').toLowerCase().includes(q);
+    }
+    return true;
+  });
+}
+
+function renderDigest(area) {
+  area.innerHTML = '';
+  if (digests.length === 0) {
+    area.innerHTML = '<div class="empty-state"><h3>No digests yet</h3><p>Run <code>doodle digest</code> to generate one.</p></div>';
+    return;
+  }
+  for (var d of digests) {
+    var card = document.createElement('div');
+    card.className = 'digest-card';
+    card.innerHTML = '<h2>Daily Brief</h2><div class="date">' + esc(d.date) + ' \u2014 ' + esc(d.filename) + '</div><div class="digest-body">' + marked.parse(d.content || '') + '</div>';
+    area.appendChild(card);
+  }
+}
+
+function renderLibrary(area) {
+  area.innerHTML = '';
+  if (outputFiles.length === 0) {
+    area.innerHTML = '<div class="empty-state"><h3>Library empty</h3><p>Scrape articles with <code>doodle watch run --scrape</code></p></div>';
+    return;
+  }
+  var html = '<div class="item-list">';
+  for (var f of outputFiles) {
+    var streamClass = 'stream-' + (f.stream || 'uncategorized');
+    html += '<div class="item" data-action="file" data-type="' + esc(f.typeDir) + '" data-name="' + esc(f.filename) + '">' +
+      '<div class="item-body">' +
+        '<div class="item-title">' + esc(f.title) + '</div>' +
+        '<div class="item-meta">' +
+          '<span class="stream-badge ' + streamClass + '">' + esc(f.typeDir) + '</span>' +
+          '<span>' + f.words + ' words</span>' +
+          '<span>' + esc(f.date) + '</span>' +
+        '</div>' +
+        (f.bodyPreview ? '<div class="item-snippet">' + esc(f.bodyPreview) + '</div>' : '') +
+      '</div>' +
+    '</div>';
+  }
+  html += '</div>';
+  area.innerHTML = html;
+}
+
+// ── Navigation ──
+function setView(view) {
+  currentView = view;
+  currentStream = null;
+  currentFeedUrl = null;
+  currentPage = 0;
+  focusedIndex = -1;
+  if (currentMode === 'reader') closeReader();
+  render();
+}
+
+function filterStream(stream) {
+  currentStream = currentStream === stream ? null : stream;
+  currentFeedUrl = null;
+  currentPage = 0;
+  focusedIndex = -1;
+  if (currentMode === 'reader') closeReader();
+  render();
+}
+
+function filterFeed(feedUrl, feedName) {
+  if (currentFeedUrl === feedUrl) {
+    currentFeedUrl = null;
+  } else {
+    currentFeedUrl = feedUrl;
+    var f = feeds.find(function(ff) { return ff.url === feedUrl; });
+    if (f) currentStream = f.stream || null;
+  }
+  currentPage = 0;
+  focusedIndex = -1;
+  if (currentView === 'digest' || currentView === 'library') {
+    currentView = 'inbox';
+  }
+  if (currentMode === 'reader') closeReader();
+  render();
+}
+
+function changePage(delta) {
+  currentPage += delta;
+  focusedIndex = -1;
+  renderContent();
+  document.getElementById('content-area').scrollTop = 0;
+}
+
+// ── Mode switching ──
+function showListView() {
+  document.getElementById('list-view').style.display = 'flex';
+  document.getElementById('reader-view').classList.remove('open');
+  currentMode = 'triage';
+}
+
+function showReaderView() {
+  document.getElementById('list-view').style.display = 'none';
+  document.getElementById('reader-view').classList.add('open');
+  currentMode = 'reader';
+}
+
+// ── Item Actions ──
+async function setStatus(url, status) {
+  await fetch('/api/items/update', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url: url, status: status }),
+  });
+  var item = items.find(function(i) { return i.url === url; });
+  if (item) item.status = status;
+  renderNav(); // update counts
+  updateReaderButtons();
+}
+
+// ── Reader ──
+function openReader(url) {
+  var filtered = getFilteredItems();
+  readerItemIndex = filtered.findIndex(function(i) { return i.url === url; });
+  readerUrl = url;
+  showReaderView();
+  renderReaderContent(url);
+}
+
+function closeReader() {
+  showListView();
+  readerUrl = null;
+  lastScrapedMarkdown = '';
+  lastScrapedTitle = '';
+  render();
+}
+
+function readerPrev() {
+  var filtered = getFilteredItems();
+  if (readerItemIndex > 0) {
+    readerItemIndex--;
+    var item = filtered[readerItemIndex];
+    readerUrl = item.url;
+    renderReaderContent(item.url);
+  }
+}
+
+function readerNext() {
+  var filtered = getFilteredItems();
+  if (readerItemIndex < filtered.length - 1) {
+    readerItemIndex++;
+    var item = filtered[readerItemIndex];
+    readerUrl = item.url;
+    renderReaderContent(item.url);
+  }
+}
+
+function readerStar() {
+  if (readerUrl) setStatus(readerUrl, 'starred');
+}
+
+function readerDismiss() {
+  if (readerUrl) {
+    setStatus(readerUrl, 'dismissed');
+    var filtered = getFilteredItems();
+    if (filtered.length > 0 && readerItemIndex < filtered.length) {
+      var nextItem = filtered[readerItemIndex];
+      if (nextItem) {
+        readerUrl = nextItem.url;
+        renderReaderContent(nextItem.url);
+      } else {
+        closeReader();
+      }
+    } else {
+      closeReader();
+    }
+  }
+}
+
+function updateReaderButtons() {
+  var item = items.find(function(i) { return i.url === readerUrl; });
+  var starBtn = document.getElementById('reader-star-btn');
+  if (item && item.status === 'starred') {
+    starBtn.classList.add('active');
+    starBtn.innerHTML = '\u2605 Starred';
+  } else {
+    starBtn.classList.remove('active');
+    starBtn.innerHTML = '\u2605 Star';
+  }
+}
+
+function openExternal() {
+  if (readerUrl) window.open(readerUrl, '_blank');
+}
+
+async function renderReaderContent(url) {
+  var item = items.find(function(i) { return i.url === url; });
+  if (!item) return;
+
+  var titleEl = document.getElementById('reader-title');
+  var metaEl = document.getElementById('reader-meta');
+  var bodyEl = document.getElementById('reader-body');
+  var summaryEl = document.getElementById('reader-summary');
+  var notesToggle = document.getElementById('notes-toggle');
+  var notesInput = document.getElementById('notes-input');
+  var posEl = document.getElementById('reader-pos');
+
+  // Reset state
+  summaryEl.classList.remove('visible');
+  summaryEl.innerHTML = '';
+  notesToggle.classList.remove('expanded');
+  notesInput.classList.remove('visible');
+  lastScrapedMarkdown = '';
+  lastScrapedTitle = '';
+
+  // Scroll to top
+  document.querySelector('.reader-scroll').scrollTop = 0;
+
+  // Title
+  titleEl.textContent = item.title || '';
+
+  // Position indicator
+  var filtered = getFilteredItems();
+  posEl.textContent = (readerItemIndex + 1) + ' of ' + filtered.length;
+
+  // Rich metadata card
+  var metaHtml = '';
+  metaHtml += '<div class="meta-item"><span class="stream-badge stream-' + (item.stream || 'uncategorized') + '">' + esc(item.stream || '?') + '</span></div>';
+  metaHtml += '<div class="meta-item"><span class="meta-label">Source</span> <span class="meta-value">' + esc(item.source) + '</span></div>';
+  if (item.pubDate) {
+    metaHtml += '<div class="meta-item"><span class="meta-label">Published</span> <span class="meta-value">' + formatFullDate(item.pubDate) + '</span></div>';
+  }
+  metaHtml += '<div class="meta-item"><a href="' + esc(url) + '" target="_blank">' + esc(extractDomain(url)) + ' \u2197</a></div>';
+  metaEl.innerHTML = metaHtml;
+
+  // Load notes
+  notesInput.value = (annotations[url] && annotations[url].notes) || '';
+  if (notesInput.value) {
+    notesToggle.classList.add('expanded');
+    notesInput.classList.add('visible');
+  }
+
+  updateReaderButtons();
+
+  // Non-HTTP urls: just show snippet
+  if (!url.startsWith('http')) {
+    bodyEl.innerHTML = item.snippet ? '<p>' + esc(item.snippet) + '</p>' : '<p style="color:var(--text-muted)">No content available.</p>';
+    return;
+  }
+
+  // Loading state
+  bodyEl.innerHTML = '<p style="color:var(--text-muted)">Fetching full article...</p>';
+
+  try {
+    var res = await fetch('/api/scrape', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: url }),
+    });
+    var data = await res.json();
+
+    if (data.error) {
+      bodyEl.innerHTML = '<div style="color: var(--red); margin: 20px 0">Scrape failed: ' + esc(data.error) + '</div>' +
+        '<a href="' + esc(url) + '" target="_blank" style="color: var(--accent)">Open in browser \u2192</a>';
+      return;
+    }
+
+    lastScrapedMarkdown = data.markdown;
+    lastScrapedTitle = data.title;
+
+    // Update metadata with word count and read time
+    var metaHtml2 = '';
+    metaHtml2 += '<div class="meta-item"><span class="stream-badge stream-' + (item.stream || 'uncategorized') + '">' + esc(item.stream || '?') + '</span></div>';
+    metaHtml2 += '<div class="meta-item"><span class="meta-label">By</span> <span class="meta-value">' + esc(data.author || item.source) + '</span></div>';
+    if (item.pubDate) {
+      metaHtml2 += '<div class="meta-item"><span class="meta-label">Published</span> <span class="meta-value">' + formatFullDate(item.pubDate) + '</span></div>';
+    }
+    if (data.domain) {
+      metaHtml2 += '<div class="meta-item"><a href="' + esc(url) + '" target="_blank">' + esc(data.domain) + ' \u2197</a></div>';
+    }
+    if (data.wordCount) {
+      metaHtml2 += '<div class="meta-item"><span class="meta-value">' + data.wordCount.toLocaleString() + '</span> <span class="meta-label">words</span></div>';
+      var readMins = Math.ceil(data.wordCount / 250);
+      metaHtml2 += '<div class="meta-item"><span class="meta-value">' + readMins + '</span> <span class="meta-label">min read</span></div>';
+    }
+    metaEl.innerHTML = metaHtml2;
+
+    bodyEl.innerHTML = marked.parse(data.markdown || '');
+  } catch (err) {
+    bodyEl.innerHTML = '<div style="color: var(--red); margin: 20px 0">Failed to load: ' + esc(err.message) + '</div>' +
+      '<a href="' + esc(url) + '" target="_blank" style="color: var(--accent)">Open in browser \u2192</a>';
+  }
+}
+
+async function openFile(typeDir, filename) {
+  var titleEl = document.getElementById('reader-title');
+  var metaEl = document.getElementById('reader-meta');
+  var bodyEl = document.getElementById('reader-body');
+  var summaryEl = document.getElementById('reader-summary');
+
+  summaryEl.classList.remove('visible');
+  titleEl.textContent = filename;
+  metaEl.innerHTML = '<div class="meta-item"><span class="meta-value">' + esc(typeDir) + '</span></div>';
+  bodyEl.innerHTML = '<p style="color:var(--text-muted)">Loading...</p>';
+
+  showReaderView();
+  readerUrl = null;
+
+  var res = await fetch('/api/file?type=' + encodeURIComponent(typeDir) + '&name=' + encodeURIComponent(filename));
+  var data = await res.json();
+
+  var body = data.content;
+  var fmMatch = body.match(/^---\n[\s\S]*?\n---\n([\s\S]*)$/);
+  if (fmMatch) body = fmMatch[1];
+
+  bodyEl.innerHTML = marked.parse(body || '');
+}
+
+// ── Notes ──
+function toggleNotes() {
+  var toggle = document.getElementById('notes-toggle');
+  var textarea = document.getElementById('notes-input');
+  toggle.classList.toggle('expanded');
+  textarea.classList.toggle('visible');
+  if (textarea.classList.contains('visible')) {
+    textarea.focus();
+  }
+}
+
+function saveNotes() {
+  if (!readerUrl) return;
+  var notes = document.getElementById('notes-input').value;
+  if (!annotations[readerUrl]) annotations[readerUrl] = { highlights: [], notes: '' };
+  annotations[readerUrl].notes = notes;
+  fetch('/api/annotate', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url: readerUrl, highlights: annotations[readerUrl].highlights, notes: notes }),
+  });
+}
+
+var notesTimer = null;
+document.addEventListener('input', function(e) {
+  if (e.target && e.target.id === 'notes-input') {
+    clearTimeout(notesTimer);
+    notesTimer = setTimeout(saveNotes, 1000);
+  }
+});
+
+// ── Summarize ──
+async function summarizeArticle() {
+  if (!lastScrapedMarkdown) return;
+  var summaryEl = document.getElementById('reader-summary');
+  var tldrBtn = document.getElementById('reader-tldr-btn');
+
+  if (summaryEl.classList.contains('visible') && summaryEl.innerHTML && !summaryEl.innerHTML.includes('Generating')) {
+    summaryEl.classList.remove('visible');
+    return;
+  }
+
+  summaryEl.classList.add('visible');
+  summaryEl.innerHTML = '<em style="color: var(--text-muted)">Generating summary...</em>';
+  tldrBtn.disabled = true;
+
+  try {
+    var res = await fetch('/api/summarize', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ markdown: lastScrapedMarkdown, title: lastScrapedTitle }),
+    });
+    var data = await res.json();
+    summaryEl.innerHTML = marked.parse(data.summary || data.error || 'No summary.');
+  } catch (err) {
+    summaryEl.innerHTML = '<em style="color: var(--red)">Failed: ' + esc(err.message) + '</em>';
+  }
+  tldrBtn.disabled = false;
+}
+
+// ── Source Actions ──
+async function runFetch(btn) {
+  btn.textContent = 'Fetching...';
+  btn.disabled = true;
+  try {
+    var res = await fetch('/api/fetch', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ stream: currentStream }),
+    });
+    var result = await res.json();
+    if (result.error) {
+      btn.textContent = 'Error';
+    } else {
+      btn.textContent = result.newItems ? result.newItems.length + ' new' : 'Done';
+    }
+    await loadAll();
+    setTimeout(function() { btn.textContent = 'Fetch'; }, 3000);
+  } catch (err) {
+    btn.textContent = 'Failed';
+    setTimeout(function() { btn.textContent = 'Fetch'; }, 3000);
+  }
+  btn.disabled = false;
+}
+
+async function addFeedFromInput() {
+  var input = document.getElementById('add-feed-input');
+  var url = input.value.trim();
+  if (!url) return;
+  try {
+    var res = await fetch('/api/feeds/add', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: url }),
+    });
+    var data = await res.json();
+    if (data.ok) {
+      input.value = '';
+      await loadFeeds();
+      render();
+    } else {
+      alert(data.error || 'Failed to add feed');
+    }
+  } catch (err) {
+    alert('Failed: ' + err.message);
+  }
+}
+
+async function importOPMLFile(event) {
+  var file = event.target.files[0];
+  if (!file) return;
+  var text = await file.text();
+  try {
+    var res = await fetch('/api/feeds/import', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ opml: text }),
+    });
+    var data = await res.json();
+    if (data.ok) {
+      alert('Imported ' + data.added + ' feeds (' + data.total + ' total)');
+      await loadFeeds();
+      render();
+    } else {
+      alert(data.error || 'Import failed');
+    }
+  } catch (err) {
+    alert('Failed: ' + err.message);
+  }
+  event.target.value = '';
+}
+
+async function runTriage() {
+  var btn = document.getElementById('triage-btn');
+  var origText = btn.textContent;
+  btn.textContent = 'Triaging...';
+  btn.disabled = true;
+  btn.style.opacity = '0.6';
+
+  try {
+    var res = await fetch('/api/triage', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ stream: currentStream }),
+    });
+    var result = await res.json();
+
+    if (result.error) {
+      alert('Triage error: ' + result.error);
+    } else {
+      btn.textContent = 'Done! \u2605' + result.starred + ' \u2715' + result.dismissed;
+      await loadAll();
+      setTimeout(function() { btn.textContent = origText; }, 3000);
+    }
+  } catch (err) {
+    alert('Triage failed: ' + err.message);
+    btn.textContent = origText;
+  }
+  btn.disabled = false;
+  btn.style.opacity = '1';
+}
+
+async function pullBookmarks() {
+  var btn = document.getElementById('bookmarks-btn');
+  btn.textContent = 'Pulling...';
+  btn.disabled = true;
+  try {
+    var res = await fetch('/api/bookmarks/pull', { method: 'POST' });
+    var result = await res.json();
+    if (result.error) { alert('Error: ' + result.error); }
+    else {
+      btn.textContent = result.new + ' new, ' + result.scraped + ' scraped';
+      await loadAll();
+      setTimeout(function() { btn.textContent = 'Bookmarks'; }, 3000);
+    }
+  } catch (err) { alert('Failed: ' + err.message); }
+  btn.disabled = false;
+  if (btn.textContent === 'Pulling...') btn.textContent = 'Bookmarks';
+}
+
+async function pollNewsletters() {
+  var btn = document.getElementById('poll-btn');
+  btn.textContent = 'Polling...';
+  btn.disabled = true;
+  try {
+    var res = await fetch('/api/newsletters/poll', { method: 'POST' });
+    var result = await res.json();
+    if (result.error) {
+      alert('Poll error: ' + result.error);
+    } else {
+      btn.textContent = result.new > 0 ? result.new + ' new!' : 'None';
+      await loadAll();
+      setTimeout(function() { btn.textContent = 'Mail'; }, 3000);
+    }
+  } catch (err) {
+    alert('Poll failed: ' + err.message);
+    btn.textContent = 'Mail';
+  }
+  btn.disabled = false;
+}
+
+async function generateDraft() {
+  var btn = document.getElementById('draft-btn');
+  btn.textContent = 'Drafting...';
+  btn.disabled = true;
+  try {
+    var res = await fetch('/api/newsletter/draft', { method: 'POST' });
+    var data = await res.json();
+    if (data.error) { alert(data.error); }
+    else {
+      var titleEl = document.getElementById('reader-title');
+      var metaEl = document.getElementById('reader-meta');
+      var bodyEl = document.getElementById('reader-body');
+      var summaryEl = document.getElementById('reader-summary');
+      summaryEl.classList.remove('visible');
+
+      titleEl.textContent = 'Newsletter Draft';
+      metaEl.innerHTML = '<div class="meta-item"><span class="meta-value">' + data.items + ' items</span></div>';
+      bodyEl.innerHTML = marked.parse(data.draft || '');
+
+      showReaderView();
+      readerUrl = null;
+
+      btn.textContent = 'Saved: ' + data.filename;
+      setTimeout(function() { btn.textContent = 'Draft'; }, 4000);
+    }
+  } catch (err) { alert('Failed: ' + err.message); }
+  btn.disabled = false;
+  if (btn.textContent === 'Drafting...') btn.textContent = 'Draft';
+}
+
+// ── Delegated Click Handler ──
+document.addEventListener('click', function(e) {
+  var fileEl = e.target.closest('[data-action="file"]');
+  if (fileEl) {
+    openFile(fileEl.dataset.type, fileEl.dataset.name);
+    return;
+  }
+
+  var el = e.target.closest('[data-action]');
+  if (!el) return;
+  var action = el.dataset.action;
+  var encodedUrl = el.dataset.item;
+  if (!encodedUrl) return;
+  var itemUrl = decodeURIComponent(encodedUrl);
+
+  e.stopPropagation();
+  if (action === 'star') setStatus(itemUrl, 'starred');
+  else if (action === 'dismiss') setStatus(itemUrl, 'dismissed');
+  else if (action === 'open') openReader(itemUrl);
+  else if (action === 'external') window.open(itemUrl, '_blank');
+});
+
+// ── Search ──
+document.getElementById('search-input').addEventListener('input', function(e) {
+  searchQuery = e.target.value;
+  currentPage = 0;
+  focusedIndex = -1;
+  renderContent();
+});
+
+// ── Keyboard Shortcuts ──
+document.addEventListener('keydown', function(e) {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+    if (e.key === 'Escape') {
+      e.target.blur();
+    }
+    return;
+  }
+
+  if (currentMode === 'reader') {
+    if (e.key === 'Escape') { closeReader(); e.preventDefault(); }
+    else if (e.key === 'n') { readerNext(); e.preventDefault(); }
+    else if (e.key === 'p') { readerPrev(); e.preventDefault(); }
+    else if (e.key === 's') { readerStar(); e.preventDefault(); }
+    else if (e.key === 'd') { readerDismiss(); e.preventDefault(); }
+    else if (e.key === 't') { summarizeArticle(); e.preventDefault(); }
+    return;
+  }
+
+  if (currentView !== 'inbox' && currentView !== 'starred') return;
+
+  var filtered = getFilteredItems();
+  if (filtered.length === 0) return;
+
+  if (e.key === 'j') {
+    focusedIndex = Math.min(focusedIndex + 1, filtered.length - 1);
+    renderContent();
+    scrollFocusedIntoView();
+    e.preventDefault();
+  } else if (e.key === 'k') {
+    focusedIndex = Math.max(focusedIndex - 1, 0);
+    renderContent();
+    scrollFocusedIntoView();
+    e.preventDefault();
+  } else if (e.key === 's' && focusedIndex >= 0) {
+    setStatus(filtered[focusedIndex].url, 'starred');
+    e.preventDefault();
+  } else if (e.key === 'd' && focusedIndex >= 0) {
+    setStatus(filtered[focusedIndex].url, 'dismissed');
+    e.preventDefault();
+  } else if (e.key === 'Enter' && focusedIndex >= 0) {
+    openReader(filtered[focusedIndex].url);
+    e.preventDefault();
+  }
+});
+
+function scrollFocusedIntoView() {
+  var el = document.querySelector('.item.focused');
+  if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+// ── Utils ──
+function timeAgo(iso) {
+  var ms = Date.now() - new Date(iso).getTime();
+  var mins = Math.floor(ms / 60000);
+  if (mins < 60) return mins + 'm ago';
+  var hrs = Math.floor(mins / 60);
+  if (hrs < 24) return hrs + 'h ago';
+  return Math.floor(hrs / 24) + 'd ago';
+}
+
+function formatPubDate(dateStr) {
+  if (!dateStr) return '';
+  try {
+    var d = new Date(dateStr);
+    if (isNaN(d.getTime())) return esc(dateStr);
+    var now = new Date();
+    var diffMs = now - d;
+    var diffHrs = diffMs / 3600000;
+    // Only show "Today" if published within the last 12 hours
+    if (diffHrs < 12) return 'Today';
+    var days = Math.floor(diffMs / 86400000);
+    if (days === 0) return 'Today';
+    if (days === 1) return 'Yesterday';
+    if (days < 7) return days + 'd ago';
+    // Always show actual date for older items
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  } catch(e) { return esc(dateStr); }
+}
+
+function formatFullDate(dateStr) {
+  if (!dateStr) return '';
+  try {
+    var d = new Date(dateStr);
+    if (isNaN(d.getTime())) return esc(dateStr);
+    var now = new Date();
+    var diffMs = now - d;
+    var days = Math.floor(diffMs / 86400000);
+    var timeStr = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    if (days === 0) return 'Today at ' + timeStr;
+    if (days === 1) return 'Yesterday at ' + timeStr;
+    var dateFormatted = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    return dateFormatted + ' at ' + timeStr;
+  } catch(e) { return esc(dateStr); }
+}
+
+function extractDomain(url) {
+  try {
+    return new URL(url).hostname.replace('www.', '');
+  } catch (e) {
+    return '';
+  }
+}
+
+function esc(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "skill_name": "pdf-maestro",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Parse this scanned invoice PDF into structured JSON and flag any fields that need human review.",
+      "expected_output": "Invoice-shaped JSON with supplier, customer, invoice number, dates, totals, confidence metadata, and review flags.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "OCR this two-column policy PDF into readable text without scrambling the reading order.",
+      "expected_output": "Clean text output that preserves reading order and excludes obvious OCR noise where possible.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Classify this contract PDF automatically and extract the most important structured fields with confidence scoring.",
+      "expected_output": "Detected contract classification plus structured fields and explicit confidence indicators.",
+      "files": []
+    }
+  ]
+}
